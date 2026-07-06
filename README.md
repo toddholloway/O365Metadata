@@ -1,4 +1,4 @@
-# Metadata Cleaner & Editor (v0_1)
+# Metadata Cleaner & Editor (v0_3)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
