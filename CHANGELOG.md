@@ -4,6 +4,13 @@ All notable changes to Metadata Cleaner & Editor are documented here.
 
 ---
 
+## [v0_7] — 2026-07-26
+
+### Added
+- **Japanese (日本語, `ja`)** as the seventh interface language, covering every label, placeholder, dropdown, toast, and prompt.
+
+---
+
 ## [v0_6] — 2026-07-26
 
 ### Added

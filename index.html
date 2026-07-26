@@ -27,7 +27,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Metadata Cleaner &amp; Editor v0_6</title>
+    <title>Metadata Cleaner &amp; Editor v0_7</title>
     <!-- JSZip 3.10.1 — MIT License — Copyright (c) 2009-2016 Stuart Knightley et al. -->
     <script src="vendor/jszip.min.js"></script>
     <!-- pdf-lib 1.17.1 — MIT License — Copyright (c) 2019 Andrew Duncanu -->
@@ -600,16 +600,17 @@
     <header class="app-header">
         <div class="header-text">
             <h1 data-i18n="app.name">Metadata Cleaner &amp; Editor</h1>
-            <p>v0_6</p>
+            <p>v0_7</p>
         </div>
         <div class="header-right">
-        <select id="lang-select" class="lang-select" title="Language / Idioma / Langue / Sprache / Lingua / 语言">
+        <select id="lang-select" class="lang-select" title="Language / Idioma / Langue / Sprache / Lingua / 语言 / 言語">
             <option value="en">English</option>
             <option value="es">Español</option>
             <option value="fr">Français</option>
             <option value="de">Deutsch</option>
             <option value="it">Italiano</option>
             <option value="zh">简体中文</option>
+            <option value="ja">日本語</option>
         </select>
         <!-- Robot avatar -->
         <svg class="avatar" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -877,7 +878,7 @@
 </div><!-- /card -->
 
 <p style="text-align:center;margin-top:1.25rem;font-size:11px;color:#9fa8da;letter-spacing:0.04em;">
-    <span data-i18n="app.name">Metadata Cleaner &amp; Editor</span> v0_6 &nbsp;·&nbsp; MIT License &nbsp;·&nbsp; Copyright &copy; 2026 Todd Holloway
+    <span data-i18n="app.name">Metadata Cleaner &amp; Editor</span> v0_7 &nbsp;·&nbsp; MIT License &nbsp;·&nbsp; Copyright &copy; 2026 Todd Holloway
 </p>
 
 <script>
@@ -1395,6 +1396,91 @@ const I18N = {
         'prompt.exportSuffix': '要添加到全部 {count} 个文件的文件名后缀：',
         'confirm.removeAll': '要从列表中移除所有文件吗？未保存的更改将丢失。',
     },
+    ja: {
+        'app.name': 'メタデータクリーナー＆エディター',
+        'upload.drag': 'ここにファイルをドラッグ＆ドロップ ',
+        'upload.or': 'または ',
+        'upload.click': 'クリックしてアップロード',
+        'upload.formats': '対応形式：',
+        'upload.multi': '複数のファイルを一度に選択できます——それぞれのメタデータは個別に保持されます。',
+        'files.selectAll': 'すべて選択',
+        'files.count': '{n} 件のファイル · {s} 件選択中',
+        'files.applyAll': '選択中に適用',
+        'files.applyAllTitle': '入力済みのフィールドを選択中のすべてのファイルにコピーします',
+        'files.clearAll': '選択中をクリア',
+        'files.clearAllTitle': '選択中のファイルのメタデータをすべて削除します',
+        'files.removeAll': 'すべて取り除く',
+        'files.remove': 'リストから取り除く',
+        'st.ready': '準備完了', 'st.edited': '編集済み', 'st.saving': '保存中',
+        'st.saved': '保存済み', 'st.error': 'エラー',
+        'template.label': 'テンプレートを適用',
+        'template.placeholder': '— テンプレートを選択してフィールドを自動入力 —',
+        'template.t1': 'テンプレート 1',
+        'template.t2': 'テンプレート 2',
+        'template.renameTitle': 'このテンプレートの名前を変更',
+        'template.hint': '選択中のすべてのファイルの対応フィールドを上書きします',
+        'form.heading': 'ドキュメントのメタデータを編集',
+        'form.sub': '以下のドキュメントプロパティを確認して更新してください。',
+        'form.editing': '{name} を編集中——変更はこのファイルのみに適用されます。',
+        'form.applyHint': '「選択中に適用」を使うと、これらのフィールドを選択中の {count} 件すべてにコピーできます。',
+        'form.noFile': 'ドキュメントをアップロードしてメタデータの編集を始めましょう。',
+        'label.title': 'タイトル：',        'ph.title': 'ドキュメントのタイトル',
+        'label.subject': '件名：',          'ph.subject': 'ドキュメントの主題やトピック',
+        'label.author': '作成者：',         'ph.author': '作成者名',
+        'label.keywords': 'キーワード：',   'ph.keywords': 'キーワード1、キーワード2',
+        'label.company': '会社：',          'ph.company': '組織名',
+        'label.manager': '管理者：',        'ph.manager': '管理者名',
+        'label.category': 'カテゴリ：',
+        'label.status': '状態：',
+        'label.copyright': '著作権：',      'ph.copyright': '© 2026 会社名',
+        'label.revision': '改訂番号：',     'ph.revision': '例：3',
+        'label.created': '作成日：',
+        'label.lastmodby': '最終更新者：',  'ph.lastmodby': 'ユーザー名または氏名',
+        'label.producer': '作成アプリ：',   'ph.producer': '例：Microsoft Word、Adobe Acrobat',
+        'label.description': '説明 / コメント：',
+        'ph.description': 'ファイルに埋め込まれた内部メモ、要約、コメント',
+        'div.org': '組織',
+        'div.class': '分類',
+        'div.dates': '日付と追跡',
+        'div.software': 'ソフトウェアの痕跡',
+        'div.desc': '説明',
+        'select.placeholder': '— 選択 —',
+        'cat.business': 'ビジネス', 'cat.confidential': '機密', 'cat.external': '社外',
+        'cat.internal': '社内', 'cat.legal': '法務', 'cat.public': '公開', 'cat.technical': '技術',
+        'status.draft': '下書き', 'status.inreview': 'レビュー中', 'status.final': '最終版',
+        'status.approved': '承認済み', 'status.archived': 'アーカイブ済み',
+        'act.clear': 'メタデータをクリア',
+        'act.save': '変更を保存',
+        'act.more': 'その他のオプション',
+        'act.download': '変更後のファイルをダウンロード', 'act.downloadSub': '元のファイル名を保持します',
+        'act.zip': 'すべてを ZIP でダウンロード',         'act.zipSub': '選択中のファイルを 1 つのアーカイブにまとめます',
+        'act.export': '新しいファイルとしてエクスポート…', 'act.exportSub': '新しいファイル名を指定します',
+        'toast.unsupported': '対応していない形式です——.docx、.pptx、.xlsx、.pdf のいずれかをアップロードしてください',
+        'toast.readFail': '{count} 件のファイルのメタデータを読み取れませんでした——フィールドを手動で入力してください。',
+        'toast.loaded': '✓ {label} を読み込みました：{name}（{size}）',
+        'toast.loadedMany': '✓ {count} 件のファイルを読み込みました',
+        'toast.skipped': '{count} 件をスキップしました（非対応）',
+        'toast.templateApplied': 'テンプレート「{name}」を適用しました',
+        'toast.templateAppliedMany': 'テンプレート「{name}」を {count} 件のファイルに適用しました',
+        'toast.renamed': '「{name}」に名前を変更しました',
+        'toast.cleared': 'すべてのメタデータフィールドをクリアしました',
+        'toast.appliedAll': '{count} 件のファイルにフィールドを適用しました',
+        'toast.nothingToApply': '他のファイルに適用する前に、少なくとも 1 つのフィールドを入力してください。',
+        'toast.clearedAll': '{count} 件のファイルのメタデータをクリアしました——保存すると変更が書き込まれます',
+        'toast.removedAll': 'ファイルリストを空にしました',
+        'toast.uploadFirst': 'まずファイルをアップロードしてから、変更を保存してください。',
+        'toast.noSelection': 'まずリストで少なくとも 1 件のファイルにチェックを入れてください。',
+        'toast.noFile': 'ファイルが読み込まれていません——まずファイルをアップロードしてください。',
+        'toast.saved': '✓ 「{name}」として保存しました',
+        'toast.savedAll': '✓ {count} 件のファイルを保存しました',
+        'toast.savedZip': '✓ {count} 件のファイルを「{name}」に保存しました',
+        'toast.saveFail': '保存に失敗しました——詳細はブラウザーのコンソールを確認してください。',
+        'toast.savePartial': '{ok} 件を保存、{fail} 件が失敗——ブラウザーのコンソールを確認してください。',
+        'prompt.rename': 'テンプレート名を変更：',
+        'prompt.export': 'エクスポート名：',
+        'prompt.exportSuffix': '{count} 件すべてのファイル名に追加する接尾辞：',
+        'confirm.removeAll': 'リストからすべてのファイルを取り除きますか？保存していない編集内容は失われます。',
+    },
 };
 
 let lang = 'en';
@@ -1408,7 +1494,7 @@ function t(key, vars) {
 function applyLang(code) {
     lang = I18N[code] ? code : 'en';
     document.documentElement.lang = lang;
-    document.title = `${t('app.name')} v0_6`;
+    document.title = `${t('app.name')} v0_7`;
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
         // Renamed templates keep their user-chosen name across language switches.
