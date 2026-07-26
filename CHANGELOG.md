@@ -4,6 +4,19 @@ All notable changes to Metadata Cleaner & Editor are documented here.
 
 ---
 
+## [v0_4] — 2026-07-26
+
+### Added
+- **Full UI localization in five languages** — English (default), Spanish, French, German, and Italian. Every label, placeholder, dropdown option, button, toast notification, and prompt is translated.
+- **Language selector** in the header. The app auto-detects the browser language on first visit, remembers the choice in localStorage, and supports a `?lang=` URL parameter (e.g. `index.html?lang=fr`).
+
+### Notes
+- Only the interface is translated. The Category and Status values written into file metadata remain canonical English (e.g. `Confidential`, `Final`) so cleaned documents stay interoperable across locales.
+- Custom template names (via the rename ✏ button) are preserved when switching languages.
+- Version label updated to v0_4 throughout.
+
+---
+
 ## [v0_3] — 2026-06-28
 
 ### Changed
