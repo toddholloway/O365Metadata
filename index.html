@@ -27,7 +27,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Metadata Cleaner &amp; Editor v0_4</title>
+    <title>Metadata Cleaner &amp; Editor v0_5</title>
     <!-- JSZip 3.10.1 — MIT License — Copyright (c) 2009-2016 Stuart Knightley et al. -->
     <script src="vendor/jszip.min.js"></script>
     <!-- pdf-lib 1.17.1 — MIT License — Copyright (c) 2019 Andrew Duncanu -->
@@ -177,6 +177,133 @@
             letter-spacing: 0.04em;
         }
 
+        /* ── File queue panel ───────────────────────────── */
+        .file-panel {
+            margin: 0 2rem 1.25rem;
+            border: 1px solid #c5cae9;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .file-panel[hidden] { display: none; }
+
+        .file-panel-head {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            flex-wrap: wrap;
+            padding: 0.5rem 0.75rem;
+            background: #f0f0fa;
+            border-bottom: 1px solid #e8eaf6;
+        }
+
+        .fp-count {
+            font-size: 12px;
+            color: #6b7280;
+            margin-right: auto;
+        }
+
+        .fp-progress-text { font-size: 12px; color: #3f51b5; font-weight: 600; }
+
+        .check-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #374151;
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        input[type="checkbox"] { accent-color: #3f51b5; cursor: pointer; }
+
+        .btn-mini {
+            padding: 0.3rem 0.6rem;
+            font-size: 12px;
+            font-family: inherit;
+            border: 1px solid #c5cae9;
+            border-radius: 4px;
+            background: white;
+            color: #3f51b5;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        .btn-mini:hover:not(:disabled) { background: #e8eaf6; }
+        .btn-mini:disabled { opacity: 0.5; cursor: default; }
+
+        .btn-mini.danger { background: #fce4ec; color: #c2185b; border-color: #f48fb1; }
+        .btn-mini.danger:hover:not(:disabled) { background: #f8bbd0; }
+
+        .progress { height: 4px; background: #e8eaf6; }
+        .progress[hidden] { display: none; }
+        .progress-bar { height: 100%; width: 0; background: #3f51b5; transition: width 0.15s linear; }
+
+        .file-list { max-height: 240px; overflow-y: auto; background: white; }
+
+        .file-row {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            padding: 0.45rem 0.75rem;
+            border-bottom: 1px solid #f2f2f9;
+            cursor: pointer;
+            transition: background 0.12s;
+        }
+
+        .file-row:last-child { border-bottom: none; }
+        .file-row:hover { background: #f8f8fd; }
+        .file-row.active { background: #ebebfa; box-shadow: inset 3px 0 0 #3f51b5; }
+
+        .office-icon.sm { width: 24px; height: 24px; font-size: 12px; border-radius: 4px; }
+        .office-icon.sm.icon-pdf { background: #b0141a; font-size: 8.5px; letter-spacing: -0.02em; }
+
+        .fr-name {
+            flex: 1;
+            min-width: 0;
+            font-size: 13px;
+            color: #111827;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .fr-size { font-size: 11.5px; color: #9ca3af; flex-shrink: 0; }
+
+        .fr-status {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 2px 6px;
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+
+        .st-ready  { background: #eceff1; color: #546e7a; }
+        .st-edited { background: #fff3e0; color: #e65100; }
+        .st-saving { background: #e8eaf6; color: #3949ab; }
+        .st-saved  { background: #e8f5e9; color: #2e7d32; }
+        .st-error  { background: #fdecea; color: #c62828; }
+
+        .fr-remove {
+            border: none;
+            background: none;
+            color: #9fa8da;
+            font-size: 14px;
+            line-height: 1;
+            padding: 3px 5px;
+            border-radius: 3px;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .fr-remove:hover { background: #fce4ec; color: #c2185b; }
+
         /* ── Template Row ────────────────────────────────── */
         .template-row {
             display: flex;
@@ -237,7 +364,20 @@
             margin-bottom: 0.25rem;
         }
 
-        .form-sub { font-size: 13px; color: #6b7280; margin-bottom: 1.25rem; }
+        .form-sub { font-size: 13px; color: #6b7280; margin-bottom: 0.625rem; }
+
+        .form-editing {
+            font-size: 12.5px;
+            color: #3f51b5;
+            background: #f5f5fc;
+            border-left: 3px solid #9fa8da;
+            padding: 0.4rem 0.625rem;
+            border-radius: 0 4px 4px 0;
+            margin-bottom: 1.125rem;
+            line-height: 1.45;
+        }
+
+        .form-editing[hidden] { display: none; }
 
         .form-grid {
             display: grid;
@@ -334,7 +474,11 @@
             transition: background 0.15s, border-color 0.15s;
         }
 
-        .btn-clear:hover { background: #f8bbd0; border-color: #e91e63; }
+        .btn-clear:hover:not(:disabled) { background: #f8bbd0; border-color: #e91e63; }
+
+        .btn-clear:disabled,
+        .btn-save-main:disabled,
+        .btn-save-arrow:disabled { opacity: 0.55; cursor: default; }
 
         /* Split save button */
         .save-group { display: flex; position: relative; }
@@ -355,7 +499,7 @@
             gap: 0.5rem;
         }
 
-        .btn-save-main:hover { background: #283593; }
+        .btn-save-main:hover:not(:disabled) { background: #283593; }
 
         .btn-save-arrow {
             padding: 0.6rem 0.7rem;
@@ -369,7 +513,7 @@
             transition: background 0.15s;
         }
 
-        .btn-save-arrow:hover { background: #303f9f; }
+        .btn-save-arrow:hover:not(:disabled) { background: #303f9f; }
 
         .save-dropdown {
             display: none;
@@ -435,6 +579,8 @@
         @media (max-width: 620px) {
             .app-header { padding: 1rem 1.25rem; }
             .upload-zone { margin: 1rem 1.25rem; }
+            .file-panel { margin: 0 1.25rem 1.25rem; }
+            .fp-count { margin-right: 0; width: 100%; }
             .template-row { margin: 0 1.25rem 1.25rem; flex-wrap: wrap; }
             .form-section { padding: 0 1.25rem 0.75rem; }
             .form-grid { grid-template-columns: 1fr; gap: 0.875rem; }
@@ -454,7 +600,7 @@
     <header class="app-header">
         <div class="header-text">
             <h1 data-i18n="app.name">Metadata Cleaner &amp; Editor</h1>
-            <p>v0_4</p>
+            <p>v0_5</p>
         </div>
         <div class="header-right">
         <select id="lang-select" class="lang-select" title="Language / Idioma / Langue / Sprache / Lingua">
@@ -513,7 +659,7 @@
 
     <!-- ── Upload Zone ───────────────────────────────────── -->
     <div class="upload-zone" id="upload-zone">
-        <input type="file" id="file-input" accept=".docx,.pptx,.xlsx,.pdf" style="display:none">
+        <input type="file" id="file-input" accept=".docx,.pptx,.xlsx,.pdf" multiple style="display:none">
 
         <div class="upload-cloud">
             <!-- Filled cloud-upload icon -->
@@ -545,6 +691,27 @@
             <span class="office-icon icon-excel">X</span>
             <span class="pdf-badge">PDF</span>
         </div>
+
+        <p class="format-label" style="margin-top:0.625rem" data-i18n="upload.multi">You can pick several files at once — each keeps its own metadata.</p>
+    </div>
+
+    <!-- ── File queue ────────────────────────────────────── -->
+    <div class="file-panel" id="file-panel" hidden>
+        <div class="file-panel-head">
+            <label class="check-label">
+                <input type="checkbox" id="chk-all" checked>
+                <span data-i18n="files.selectAll">Select all</span>
+            </label>
+            <span class="fp-count" id="fp-count"></span>
+            <span class="fp-progress-text" id="fp-progress-text"></span>
+            <button class="btn-mini" id="btn-apply-all" data-i18n="files.applyAll"
+                    data-i18n-title="files.applyAllTitle">Apply to Selected</button>
+            <button class="btn-mini danger" id="btn-clear-all" data-i18n="files.clearAll"
+                    data-i18n-title="files.clearAllTitle">Clear Selected</button>
+            <button class="btn-mini" id="btn-remove-all" data-i18n="files.removeAll">Remove All</button>
+        </div>
+        <div class="progress" id="progress" hidden><div class="progress-bar" id="progress-bar"></div></div>
+        <div class="file-list" id="file-list"></div>
     </div>
 
     <!-- ── Template selector ─────────────────────────────── -->
@@ -556,15 +723,16 @@
             <option value="t2" data-i18n="template.t2">Template 2</option>
         </select>
         <button class="btn-rename" id="btn-rename" title="Rename this template" data-i18n-title="template.renameTitle" style="display:none">✏</button>
-        <span class="template-hint" data-i18n="template.hint">Overwrites matching fields</span>
+        <span class="template-hint" data-i18n="template.hint">Overwrites matching fields in all selected files</span>
     </div>
 
     <!-- ── Form ──────────────────────────────────────────── -->
     <div class="form-section">
         <h2 class="form-heading" data-i18n="form.heading">Edit Document Metadata</h2>
         <p class="form-sub" data-i18n="form.sub">Review and update the document properties below.</p>
+        <p class="form-editing" id="form-editing" hidden></p>
 
-        <div class="form-grid">
+        <div class="form-grid" id="form-grid">
 
             <!-- ── Core identity ── -->
             <div class="form-field">
@@ -680,11 +848,18 @@
             </button>
             <button class="btn-save-arrow" id="btn-save-arrow" title="More options" data-i18n-title="act.more">▾</button>
             <div class="save-dropdown" id="save-menu">
-                <button class="dropdown-item" data-action="overwrite">
+                <button class="dropdown-item" data-action="download">
                     <span class="di-icon">💾</span>
                     <div>
-                        <div class="di-title" data-i18n="act.download">Download Modified File</div>
-                        <div class="di-sub" data-i18n="act.downloadSub">Keeps original filename</div>
+                        <div class="di-title" data-i18n="act.download">Download Modified Files</div>
+                        <div class="di-sub" data-i18n="act.downloadSub">Keeps original filenames</div>
+                    </div>
+                </button>
+                <button class="dropdown-item" data-action="zip">
+                    <span class="di-icon">🗜️</span>
+                    <div>
+                        <div class="di-title" data-i18n="act.zip">Download All as ZIP</div>
+                        <div class="di-sub" data-i18n="act.zipSub">One archive for every selected file</div>
                     </div>
                 </button>
                 <button class="dropdown-item" data-action="export">
@@ -701,7 +876,7 @@
 </div><!-- /card -->
 
 <p style="text-align:center;margin-top:1.25rem;font-size:11px;color:#9fa8da;letter-spacing:0.04em;">
-    <span data-i18n="app.name">Metadata Cleaner &amp; Editor</span> v0_4 &nbsp;·&nbsp; MIT License &nbsp;·&nbsp; Copyright &copy; 2026 Todd Holloway
+    <span data-i18n="app.name">Metadata Cleaner &amp; Editor</span> v0_5 &nbsp;·&nbsp; MIT License &nbsp;·&nbsp; Copyright &copy; 2026 Todd Holloway
 </p>
 
 <script>
@@ -715,14 +890,28 @@ const I18N = {
         'upload.or': 'or ',
         'upload.click': 'Click to Upload',
         'upload.formats': 'Supported Formats:',
+        'upload.multi': 'You can pick several files at once — each keeps its own metadata.',
+        'files.selectAll': 'Select all',
+        'files.count': '{n} file(s) · {s} selected',
+        'files.applyAll': 'Apply to Selected',
+        'files.applyAllTitle': 'Copy the filled fields above to every selected file',
+        'files.clearAll': 'Clear Selected',
+        'files.clearAllTitle': 'Erase all metadata of every selected file',
+        'files.removeAll': 'Remove All',
+        'files.remove': 'Remove from list',
+        'st.ready': 'Ready', 'st.edited': 'Edited', 'st.saving': 'Saving',
+        'st.saved': 'Saved', 'st.error': 'Error',
         'template.label': 'Apply Template',
         'template.placeholder': '— Select a template to auto-fill fields —',
         'template.t1': 'Template 1',
         'template.t2': 'Template 2',
         'template.renameTitle': 'Rename this template',
-        'template.hint': 'Overwrites matching fields',
+        'template.hint': 'Overwrites matching fields in all selected files',
         'form.heading': 'Edit Document Metadata',
         'form.sub': 'Review and update the document properties below.',
+        'form.editing': 'Editing {name} — changes affect this file only.',
+        'form.applyHint': 'Use “Apply to Selected” to copy these fields to all {count} selected files.',
+        'form.noFile': 'Upload a document to start editing its metadata.',
         'label.title': 'Title:',            'ph.title': 'Document title',
         'label.subject': 'Subject:',        'ph.subject': 'Document subject or topic',
         'label.author': 'Author:',          'ph.author': 'Author name',
@@ -751,20 +940,34 @@ const I18N = {
         'act.clear': 'Clear Metadata',
         'act.save': 'Save Changes',
         'act.more': 'More options',
-        'act.download': 'Download Modified File', 'act.downloadSub': 'Keeps original filename',
-        'act.export': 'Export as New File…',      'act.exportSub': 'Choose a new filename',
+        'act.download': 'Download Modified Files', 'act.downloadSub': 'Keeps original filenames',
+        'act.zip': 'Download All as ZIP',          'act.zipSub': 'One archive for every selected file',
+        'act.export': 'Export as New File…',       'act.exportSub': 'Choose a new filename',
         'toast.unsupported': 'Unsupported format — please upload .docx, .pptx, .xlsx, or .pdf',
-        'toast.readFail': 'Could not read all metadata — fill in fields manually.',
+        'toast.readFail': 'Could not read metadata of {count} file(s) — fill in fields manually.',
         'toast.loaded': '✓ Loaded {label}: {name} ({size})',
+        'toast.loadedMany': '✓ Loaded {count} files',
+        'toast.skipped': '{count} skipped (unsupported)',
         'toast.templateApplied': 'Template "{name}" applied',
+        'toast.templateAppliedMany': 'Template "{name}" applied to {count} file(s)',
         'toast.renamed': 'Renamed to "{name}"',
         'toast.cleared': 'All metadata fields cleared',
+        'toast.appliedAll': 'Fields applied to {count} file(s)',
+        'toast.nothingToApply': 'Fill in at least one field before applying it to other files.',
+        'toast.clearedAll': 'Metadata cleared for {count} file(s) — save to write the changes',
+        'toast.removedAll': 'File list emptied',
         'toast.uploadFirst': 'Upload a file first, then save changes.',
+        'toast.noSelection': 'Tick at least one file in the list first.',
         'toast.noFile': 'No file loaded — please upload a file first.',
         'toast.saved': '✓ Saved as "{name}"',
+        'toast.savedAll': '✓ Saved {count} files',
+        'toast.savedZip': '✓ Saved {count} files to "{name}"',
         'toast.saveFail': 'Save failed — check the browser console for details.',
+        'toast.savePartial': '{ok} saved, {fail} failed — check the browser console.',
         'prompt.rename': 'Rename template:',
         'prompt.export': 'Export as:',
+        'prompt.exportSuffix': 'Filename suffix to add to all {count} files:',
+        'confirm.removeAll': 'Remove all files from the list? Unsaved edits will be lost.',
     },
     es: {
         'app.name': 'Limpiador y editor de metadatos',
@@ -772,14 +975,28 @@ const I18N = {
         'upload.or': 'o ',
         'upload.click': 'Haz clic para subir',
         'upload.formats': 'Formatos compatibles:',
+        'upload.multi': 'Puedes elegir varios archivos a la vez: cada uno conserva sus propios metadatos.',
+        'files.selectAll': 'Seleccionar todo',
+        'files.count': '{n} archivo(s) · {s} seleccionado(s)',
+        'files.applyAll': 'Aplicar a la selección',
+        'files.applyAllTitle': 'Copiar los campos rellenados a todos los archivos seleccionados',
+        'files.clearAll': 'Borrar la selección',
+        'files.clearAllTitle': 'Eliminar todos los metadatos de los archivos seleccionados',
+        'files.removeAll': 'Quitar todo',
+        'files.remove': 'Quitar de la lista',
+        'st.ready': 'Listo', 'st.edited': 'Editado', 'st.saving': 'Guardando',
+        'st.saved': 'Guardado', 'st.error': 'Error',
         'template.label': 'Aplicar plantilla',
         'template.placeholder': '— Selecciona una plantilla para autocompletar los campos —',
         'template.t1': 'Plantilla 1',
         'template.t2': 'Plantilla 2',
         'template.renameTitle': 'Cambiar el nombre de esta plantilla',
-        'template.hint': 'Sobrescribe los campos coincidentes',
+        'template.hint': 'Sobrescribe los campos coincidentes de todos los archivos seleccionados',
         'form.heading': 'Editar metadatos del documento',
         'form.sub': 'Revisa y actualiza las propiedades del documento a continuación.',
+        'form.editing': 'Editando {name}: los cambios afectan solo a este archivo.',
+        'form.applyHint': 'Usa «Aplicar a la selección» para copiar estos campos a los {count} archivos seleccionados.',
+        'form.noFile': 'Sube un documento para empezar a editar sus metadatos.',
         'label.title': 'Título:',           'ph.title': 'Título del documento',
         'label.subject': 'Asunto:',         'ph.subject': 'Asunto o tema del documento',
         'label.author': 'Autor:',           'ph.author': 'Nombre del autor',
@@ -808,20 +1025,34 @@ const I18N = {
         'act.clear': 'Borrar metadatos',
         'act.save': 'Guardar cambios',
         'act.more': 'Más opciones',
-        'act.download': 'Descargar archivo modificado', 'act.downloadSub': 'Conserva el nombre original',
-        'act.export': 'Exportar como archivo nuevo…',   'act.exportSub': 'Elige un nombre nuevo',
+        'act.download': 'Descargar archivos modificados', 'act.downloadSub': 'Conserva los nombres originales',
+        'act.zip': 'Descargar todo como ZIP',            'act.zipSub': 'Un solo archivo con todo lo seleccionado',
+        'act.export': 'Exportar como archivo nuevo…',    'act.exportSub': 'Elige un nombre nuevo',
         'toast.unsupported': 'Formato no compatible: sube un archivo .docx, .pptx, .xlsx o .pdf',
-        'toast.readFail': 'No se pudieron leer todos los metadatos; rellena los campos manualmente.',
+        'toast.readFail': 'No se pudieron leer los metadatos de {count} archivo(s); rellena los campos manualmente.',
         'toast.loaded': '✓ {label} cargado: {name} ({size})',
+        'toast.loadedMany': '✓ {count} archivos cargados',
+        'toast.skipped': '{count} omitido(s) (no compatible)',
         'toast.templateApplied': 'Plantilla «{name}» aplicada',
+        'toast.templateAppliedMany': 'Plantilla «{name}» aplicada a {count} archivo(s)',
         'toast.renamed': 'Nombre cambiado a «{name}»',
         'toast.cleared': 'Todos los campos de metadatos borrados',
+        'toast.appliedAll': 'Campos aplicados a {count} archivo(s)',
+        'toast.nothingToApply': 'Rellena al menos un campo antes de aplicarlo a otros archivos.',
+        'toast.clearedAll': 'Metadatos borrados en {count} archivo(s); guarda para escribir los cambios',
+        'toast.removedAll': 'Lista de archivos vaciada',
         'toast.uploadFirst': 'Sube un archivo primero y luego guarda los cambios.',
+        'toast.noSelection': 'Marca al menos un archivo de la lista.',
         'toast.noFile': 'No hay ningún archivo cargado; sube un archivo primero.',
         'toast.saved': '✓ Guardado como «{name}»',
+        'toast.savedAll': '✓ {count} archivos guardados',
+        'toast.savedZip': '✓ {count} archivos guardados en «{name}»',
         'toast.saveFail': 'Error al guardar: revisa la consola del navegador para más detalles.',
+        'toast.savePartial': '{ok} guardado(s), {fail} con errores: revisa la consola del navegador.',
         'prompt.rename': 'Cambiar nombre de la plantilla:',
         'prompt.export': 'Exportar como:',
+        'prompt.exportSuffix': 'Sufijo que se añadirá a los {count} archivos:',
+        'confirm.removeAll': '¿Quitar todos los archivos de la lista? Se perderán los cambios sin guardar.',
     },
     fr: {
         'app.name': 'Nettoyeur et éditeur de métadonnées',
@@ -829,14 +1060,28 @@ const I18N = {
         'upload.or': 'ou ',
         'upload.click': 'Cliquez pour importer',
         'upload.formats': 'Formats pris en charge :',
+        'upload.multi': 'Vous pouvez sélectionner plusieurs fichiers à la fois — chacun garde ses propres métadonnées.',
+        'files.selectAll': 'Tout sélectionner',
+        'files.count': '{n} fichier(s) · {s} sélectionné(s)',
+        'files.applyAll': 'Appliquer à la sélection',
+        'files.applyAllTitle': 'Copier les champs remplis vers tous les fichiers sélectionnés',
+        'files.clearAll': 'Effacer la sélection',
+        'files.clearAllTitle': 'Supprimer toutes les métadonnées des fichiers sélectionnés',
+        'files.removeAll': 'Tout retirer',
+        'files.remove': 'Retirer de la liste',
+        'st.ready': 'Prêt', 'st.edited': 'Modifié', 'st.saving': 'En cours',
+        'st.saved': 'Enregistré', 'st.error': 'Erreur',
         'template.label': 'Appliquer un modèle',
         'template.placeholder': '— Sélectionnez un modèle pour préremplir les champs —',
         'template.t1': 'Modèle 1',
         'template.t2': 'Modèle 2',
         'template.renameTitle': 'Renommer ce modèle',
-        'template.hint': 'Remplace les champs correspondants',
+        'template.hint': 'Remplace les champs correspondants de tous les fichiers sélectionnés',
         'form.heading': 'Modifier les métadonnées du document',
         'form.sub': 'Vérifiez et mettez à jour les propriétés du document ci-dessous.',
+        'form.editing': 'Modification de {name} — les changements ne concernent que ce fichier.',
+        'form.applyHint': 'Utilisez « Appliquer à la sélection » pour copier ces champs vers les {count} fichiers sélectionnés.',
+        'form.noFile': 'Importez un document pour modifier ses métadonnées.',
         'label.title': 'Titre :',           'ph.title': 'Titre du document',
         'label.subject': 'Sujet :',         'ph.subject': 'Sujet ou thème du document',
         'label.author': 'Auteur :',         'ph.author': "Nom de l'auteur",
@@ -865,20 +1110,34 @@ const I18N = {
         'act.clear': 'Effacer les métadonnées',
         'act.save': 'Enregistrer les modifications',
         'act.more': "Plus d'options",
-        'act.download': 'Télécharger le fichier modifié', 'act.downloadSub': "Conserve le nom d'origine",
-        'act.export': 'Exporter comme nouveau fichier…',  'act.exportSub': 'Choisissez un nouveau nom',
+        'act.download': 'Télécharger les fichiers modifiés', 'act.downloadSub': "Conserve les noms d'origine",
+        'act.zip': 'Tout télécharger en ZIP',               'act.zipSub': 'Une archive pour tous les fichiers sélectionnés',
+        'act.export': 'Exporter comme nouveau fichier…',    'act.exportSub': 'Choisissez un nouveau nom',
         'toast.unsupported': 'Format non pris en charge — importez un fichier .docx, .pptx, .xlsx ou .pdf',
-        'toast.readFail': 'Impossible de lire toutes les métadonnées — remplissez les champs manuellement.',
+        'toast.readFail': 'Impossible de lire les métadonnées de {count} fichier(s) — remplissez les champs manuellement.',
         'toast.loaded': '✓ {label} chargé : {name} ({size})',
+        'toast.loadedMany': '✓ {count} fichiers chargés',
+        'toast.skipped': '{count} ignoré(s) (non pris en charge)',
         'toast.templateApplied': 'Modèle « {name} » appliqué',
+        'toast.templateAppliedMany': 'Modèle « {name} » appliqué à {count} fichier(s)',
         'toast.renamed': 'Renommé en « {name} »',
         'toast.cleared': 'Tous les champs de métadonnées ont été effacés',
+        'toast.appliedAll': 'Champs appliqués à {count} fichier(s)',
+        'toast.nothingToApply': 'Remplissez au moins un champ avant de l’appliquer aux autres fichiers.',
+        'toast.clearedAll': 'Métadonnées effacées pour {count} fichier(s) — enregistrez pour appliquer',
+        'toast.removedAll': 'Liste de fichiers vidée',
         'toast.uploadFirst': "Importez d'abord un fichier, puis enregistrez les modifications.",
+        'toast.noSelection': 'Cochez au moins un fichier dans la liste.',
         'toast.noFile': "Aucun fichier chargé — importez d'abord un fichier.",
         'toast.saved': '✓ Enregistré sous « {name} »',
+        'toast.savedAll': '✓ {count} fichiers enregistrés',
+        'toast.savedZip': '✓ {count} fichiers enregistrés dans « {name} »',
         'toast.saveFail': "Échec de l'enregistrement — consultez la console du navigateur pour plus de détails.",
+        'toast.savePartial': '{ok} enregistré(s), {fail} en échec — consultez la console du navigateur.',
         'prompt.rename': 'Renommer le modèle :',
         'prompt.export': 'Exporter sous :',
+        'prompt.exportSuffix': 'Suffixe à ajouter aux {count} fichiers :',
+        'confirm.removeAll': 'Retirer tous les fichiers de la liste ? Les modifications non enregistrées seront perdues.',
     },
     de: {
         'app.name': 'Metadaten-Bereiniger & -Editor',
@@ -886,14 +1145,28 @@ const I18N = {
         'upload.or': 'oder ',
         'upload.click': 'Zum Hochladen klicken',
         'upload.formats': 'Unterstützte Formate:',
+        'upload.multi': 'Sie können mehrere Dateien gleichzeitig auswählen — jede behält ihre eigenen Metadaten.',
+        'files.selectAll': 'Alle auswählen',
+        'files.count': '{n} Datei(en) · {s} ausgewählt',
+        'files.applyAll': 'Auf Auswahl anwenden',
+        'files.applyAllTitle': 'Die ausgefüllten Felder auf alle ausgewählten Dateien übertragen',
+        'files.clearAll': 'Auswahl bereinigen',
+        'files.clearAllTitle': 'Alle Metadaten der ausgewählten Dateien entfernen',
+        'files.removeAll': 'Alle entfernen',
+        'files.remove': 'Aus der Liste entfernen',
+        'st.ready': 'Bereit', 'st.edited': 'Geändert', 'st.saving': 'Speichern',
+        'st.saved': 'Gespeichert', 'st.error': 'Fehler',
         'template.label': 'Vorlage anwenden',
         'template.placeholder': '— Vorlage auswählen, um Felder automatisch auszufüllen —',
         'template.t1': 'Vorlage 1',
         'template.t2': 'Vorlage 2',
         'template.renameTitle': 'Diese Vorlage umbenennen',
-        'template.hint': 'Überschreibt übereinstimmende Felder',
+        'template.hint': 'Überschreibt übereinstimmende Felder aller ausgewählten Dateien',
         'form.heading': 'Dokument-Metadaten bearbeiten',
         'form.sub': 'Überprüfen und aktualisieren Sie unten die Dokumenteigenschaften.',
+        'form.editing': 'Bearbeitung von {name} — Änderungen betreffen nur diese Datei.',
+        'form.applyHint': 'Mit „Auf Auswahl anwenden“ übertragen Sie diese Felder auf alle {count} ausgewählten Dateien.',
+        'form.noFile': 'Laden Sie ein Dokument hoch, um dessen Metadaten zu bearbeiten.',
         'label.title': 'Titel:',            'ph.title': 'Dokumenttitel',
         'label.subject': 'Thema:',          'ph.subject': 'Thema des Dokuments',
         'label.author': 'Autor:',           'ph.author': 'Name des Autors',
@@ -922,20 +1195,34 @@ const I18N = {
         'act.clear': 'Metadaten löschen',
         'act.save': 'Änderungen speichern',
         'act.more': 'Weitere Optionen',
-        'act.download': 'Geänderte Datei herunterladen', 'act.downloadSub': 'Behält den ursprünglichen Dateinamen',
-        'act.export': 'Als neue Datei exportieren…',     'act.exportSub': 'Neuen Dateinamen wählen',
+        'act.download': 'Geänderte Dateien herunterladen', 'act.downloadSub': 'Behält die ursprünglichen Dateinamen',
+        'act.zip': 'Alle als ZIP herunterladen',           'act.zipSub': 'Ein Archiv für alle ausgewählten Dateien',
+        'act.export': 'Als neue Datei exportieren…',       'act.exportSub': 'Neuen Dateinamen wählen',
         'toast.unsupported': 'Nicht unterstütztes Format — bitte .docx, .pptx, .xlsx oder .pdf hochladen',
-        'toast.readFail': 'Nicht alle Metadaten konnten gelesen werden — Felder bitte manuell ausfüllen.',
+        'toast.readFail': 'Metadaten von {count} Datei(en) konnten nicht gelesen werden — Felder bitte manuell ausfüllen.',
         'toast.loaded': '✓ {label} geladen: {name} ({size})',
+        'toast.loadedMany': '✓ {count} Dateien geladen',
+        'toast.skipped': '{count} übersprungen (nicht unterstützt)',
         'toast.templateApplied': 'Vorlage „{name}“ angewendet',
+        'toast.templateAppliedMany': 'Vorlage „{name}“ auf {count} Datei(en) angewendet',
         'toast.renamed': 'Umbenannt in „{name}“',
         'toast.cleared': 'Alle Metadatenfelder gelöscht',
+        'toast.appliedAll': 'Felder auf {count} Datei(en) angewendet',
+        'toast.nothingToApply': 'Füllen Sie mindestens ein Feld aus, bevor Sie es auf andere Dateien anwenden.',
+        'toast.clearedAll': 'Metadaten von {count} Datei(en) gelöscht — zum Schreiben speichern',
+        'toast.removedAll': 'Dateiliste geleert',
         'toast.uploadFirst': 'Bitte zuerst eine Datei hochladen, dann speichern.',
+        'toast.noSelection': 'Bitte mindestens eine Datei in der Liste ankreuzen.',
         'toast.noFile': 'Keine Datei geladen — bitte zuerst eine Datei hochladen.',
         'toast.saved': '✓ Gespeichert als „{name}“',
+        'toast.savedAll': '✓ {count} Dateien gespeichert',
+        'toast.savedZip': '✓ {count} Dateien in „{name}“ gespeichert',
         'toast.saveFail': 'Speichern fehlgeschlagen — Details in der Browser-Konsole.',
+        'toast.savePartial': '{ok} gespeichert, {fail} fehlgeschlagen — siehe Browser-Konsole.',
         'prompt.rename': 'Vorlage umbenennen:',
         'prompt.export': 'Exportieren als:',
+        'prompt.exportSuffix': 'Suffix für alle {count} Dateien:',
+        'confirm.removeAll': 'Alle Dateien aus der Liste entfernen? Nicht gespeicherte Änderungen gehen verloren.',
     },
     it: {
         'app.name': 'Pulitore ed editor di metadati',
@@ -943,14 +1230,28 @@ const I18N = {
         'upload.or': 'oppure ',
         'upload.click': 'Fai clic per caricare',
         'upload.formats': 'Formati supportati:',
+        'upload.multi': 'Puoi selezionare più file alla volta: ognuno mantiene i propri metadati.',
+        'files.selectAll': 'Seleziona tutto',
+        'files.count': '{n} file · {s} selezionati',
+        'files.applyAll': 'Applica alla selezione',
+        'files.applyAllTitle': 'Copia i campi compilati in tutti i file selezionati',
+        'files.clearAll': 'Cancella selezione',
+        'files.clearAllTitle': 'Elimina tutti i metadati dei file selezionati',
+        'files.removeAll': 'Rimuovi tutto',
+        'files.remove': 'Rimuovi dall’elenco',
+        'st.ready': 'Pronto', 'st.edited': 'Modificato', 'st.saving': 'Salvataggio',
+        'st.saved': 'Salvato', 'st.error': 'Errore',
         'template.label': 'Applica modello',
         'template.placeholder': '— Seleziona un modello per compilare automaticamente i campi —',
         'template.t1': 'Modello 1',
         'template.t2': 'Modello 2',
         'template.renameTitle': 'Rinomina questo modello',
-        'template.hint': 'Sovrascrive i campi corrispondenti',
+        'template.hint': 'Sovrascrive i campi corrispondenti di tutti i file selezionati',
         'form.heading': 'Modifica i metadati del documento',
         'form.sub': 'Rivedi e aggiorna le proprietà del documento qui sotto.',
+        'form.editing': 'Modifica di {name}: le modifiche riguardano solo questo file.',
+        'form.applyHint': 'Usa «Applica alla selezione» per copiare questi campi in tutti i {count} file selezionati.',
+        'form.noFile': 'Carica un documento per iniziare a modificarne i metadati.',
         'label.title': 'Titolo:',           'ph.title': 'Titolo del documento',
         'label.subject': 'Oggetto:',        'ph.subject': 'Oggetto o argomento del documento',
         'label.author': 'Autore:',          'ph.author': "Nome dell'autore",
@@ -979,20 +1280,34 @@ const I18N = {
         'act.clear': 'Cancella metadati',
         'act.save': 'Salva modifiche',
         'act.more': 'Altre opzioni',
-        'act.download': 'Scarica file modificato', 'act.downloadSub': 'Mantiene il nome originale',
-        'act.export': 'Esporta come nuovo file…',  'act.exportSub': 'Scegli un nuovo nome',
+        'act.download': 'Scarica file modificati', 'act.downloadSub': 'Mantiene i nomi originali',
+        'act.zip': 'Scarica tutto come ZIP',      'act.zipSub': 'Un unico archivio per i file selezionati',
+        'act.export': 'Esporta come nuovo file…', 'act.exportSub': 'Scegli un nuovo nome',
         'toast.unsupported': 'Formato non supportato — carica un file .docx, .pptx, .xlsx o .pdf',
-        'toast.readFail': 'Impossibile leggere tutti i metadati — compila i campi manualmente.',
+        'toast.readFail': 'Impossibile leggere i metadati di {count} file — compila i campi manualmente.',
         'toast.loaded': '✓ {label} caricato: {name} ({size})',
+        'toast.loadedMany': '✓ {count} file caricati',
+        'toast.skipped': '{count} ignorati (non supportati)',
         'toast.templateApplied': 'Modello «{name}» applicato',
+        'toast.templateAppliedMany': 'Modello «{name}» applicato a {count} file',
         'toast.renamed': 'Rinominato in «{name}»',
         'toast.cleared': 'Tutti i campi dei metadati sono stati cancellati',
+        'toast.appliedAll': 'Campi applicati a {count} file',
+        'toast.nothingToApply': 'Compila almeno un campo prima di applicarlo agli altri file.',
+        'toast.clearedAll': 'Metadati cancellati per {count} file: salva per applicare le modifiche',
+        'toast.removedAll': 'Elenco dei file svuotato',
         'toast.uploadFirst': 'Carica prima un file, poi salva le modifiche.',
+        'toast.noSelection': 'Seleziona almeno un file nell’elenco.',
         'toast.noFile': 'Nessun file caricato — carica prima un file.',
         'toast.saved': '✓ Salvato come «{name}»',
+        'toast.savedAll': '✓ {count} file salvati',
+        'toast.savedZip': '✓ {count} file salvati in «{name}»',
         'toast.saveFail': 'Salvataggio non riuscito — controlla la console del browser per i dettagli.',
+        'toast.savePartial': '{ok} salvati, {fail} non riusciti — controlla la console del browser.',
         'prompt.rename': 'Rinomina modello:',
         'prompt.export': 'Esporta come:',
+        'prompt.exportSuffix': 'Suffisso da aggiungere a tutti i {count} file:',
+        'confirm.removeAll': 'Rimuovere tutti i file dall’elenco? Le modifiche non salvate andranno perse.',
     },
 };
 
@@ -1007,7 +1322,7 @@ function t(key, vars) {
 function applyLang(code) {
     lang = I18N[code] ? code : 'en';
     document.documentElement.lang = lang;
-    document.title = `${t('app.name')} v0_4`;
+    document.title = `${t('app.name')} v0_5`;
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
         // Renamed templates keep their user-chosen name across language switches.
@@ -1035,15 +1350,27 @@ function detectLang() {
 
 document.getElementById('lang-select').addEventListener('change', function () {
     applyLang(this.value);
+    // Status badges and counters carry translated text, so redraw them too.
+    renderFileList();
+    renderEditingLabel();
 });
 
 applyLang(detectLang());
 
 // ── State ──────────────────────────────────────────────────
-let currentFile = null;
-let currentZip  = null;
-let fileType    = null;
-let pdfBytes    = null; // raw ArrayBuffer for the loaded PDF
+// One entry per uploaded document. `values` is that document's own copy of the
+// form state, so switching between files never mixes their metadata up.
+const docs = [];   // { id, file, ext, zip, pdfBytes, values, selected, status }
+let activeId = null;
+let nextId   = 1;
+let busy     = false;
+
+const SUPPORTED = ['docx', 'pptx', 'xlsx', 'pdf'];
+
+function getDoc(id)      { return docs.find(d => d.id === id) || null; }
+function activeDoc()     { return getDoc(activeId); }
+function selectedDocs()  { return docs.filter(d => d.selected); }
+function extOf(file)     { return file.name.split('.').pop().toLowerCase(); }
 
 // ── Templates ──────────────────────────────────────────────
 const TEMPLATES = {
@@ -1052,16 +1379,26 @@ const TEMPLATES = {
 };
 
 const FILE_META = {
-    docx: { icon: '📝', label: 'DOCX' },
-    pptx: { icon: '📊', label: 'PPTX' },
-    xlsx: { icon: '📋', label: 'XLSX' },
-    pdf:  { icon: '📄', label: 'PDF'  },
+    docx: { label: 'DOCX', cls: 'icon-word',  badge: 'W'   },
+    pptx: { label: 'PPTX', cls: 'icon-ppt',   badge: 'P'   },
+    xlsx: { label: 'XLSX', cls: 'icon-excel', badge: 'X'   },
+    pdf:  { label: 'PDF',  cls: 'icon-pdf',   badge: 'PDF' },
 };
 
 function formatSize(bytes) {
     if (bytes < 1024)    return `${bytes} B`;
     if (bytes < 1048576) return `${(bytes / 1024).toFixed(1)} KB`;
     return `${(bytes / 1048576).toFixed(1)} MB`;
+}
+
+function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// Lets the browser paint status badges and the progress bar between files.
+function yieldToPaint() {
+    return new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
 }
 
 // ── Upload Zone ─────────────────────────────────────────────
@@ -1082,48 +1419,244 @@ uploadZone.addEventListener('dragleave', (e) => {
 uploadZone.addEventListener('drop', (e) => {
     e.preventDefault();
     uploadZone.classList.remove('drag-over');
-    const file = e.dataTransfer.files[0];
-    if (file) processFile(file);
+    addFiles(e.dataTransfer.files);
 });
 
 fileInput.addEventListener('change', (e) => {
-    if (e.target.files[0]) processFile(e.target.files[0]);
+    addFiles(e.target.files);
     fileInput.value = '';
 });
 
 // ── File processing ─────────────────────────────────────────
-async function processFile(file) {
-    const ext = file.name.split('.').pop().toLowerCase();
-    if (!['docx', 'pptx', 'xlsx', 'pdf'].includes(ext)) {
+async function addFiles(fileList) {
+    if (busy) return;
+    const incoming = Array.from(fileList || []);
+    if (!incoming.length) return;
+
+    const accepted = incoming.filter(f => SUPPORTED.includes(extOf(f)));
+    const skipped  = incoming.length - accepted.length;
+
+    if (!accepted.length) {
         showToast(t('toast.unsupported'));
         return;
     }
 
-    currentFile = file;
-    fileType    = ext;
-    pdfBytes    = null;
+    setBusy(true);
+    startProgress(accepted.length);
 
-    let metadata = {};
-    try {
-        if (['docx', 'pptx', 'xlsx'].includes(ext)) {
-            const result = await extractOOXML(file);
-            currentZip = result.zip;
-            metadata   = result.metadata;
-        } else {
-            const result = await extractPDF(file);
-            pdfBytes = result.bytes;
-            metadata = result.metadata;
+    let readFail = 0, firstNewId = null;
+
+    for (let i = 0; i < accepted.length; i++) {
+        const file = accepted[i];
+        stepProgress(i, accepted.length, file.name);
+        if (accepted.length > 1) await yieldToPaint();
+
+        const doc = {
+            id: nextId++, file, ext: extOf(file),
+            zip: null, pdfBytes: null, values: null,
+            selected: true, status: 'ready',
+        };
+
+        let metadata = {};
+        try {
+            if (doc.ext === 'pdf') {
+                const result = await extractPDF(file);
+                doc.pdfBytes = result.bytes;
+                metadata     = result.metadata;
+            } else {
+                const result = await extractOOXML(file);
+                doc.zip  = result.zip;
+                metadata = result.metadata;
+            }
+        } catch (err) {
+            console.warn('Metadata extraction failed:', file.name, err);
+            doc.status = 'error';
+            readFail++;
         }
-    } catch (err) {
-        console.warn('Metadata extraction failed:', err);
-        showToast(t('toast.readFail'));
+
+        doc.values = toFormValues(metadata);
+        docs.push(doc);
+        if (firstNewId === null) firstNewId = doc.id;
     }
 
-    clearForm();
-    populateForm(metadata);
+    stepProgress(accepted.length, accepted.length);
+    endProgress();
+    setBusy(false);
+    setActive(firstNewId);
 
-    const fm = FILE_META[ext] || FILE_META.pdf;
-    showToast(t('toast.loaded', { label: fm.label, name: file.name, size: formatSize(file.size) }));
+    let msg = accepted.length === 1
+        ? t('toast.loaded', {
+              label: FILE_META[extOf(accepted[0])].label,
+              name:  accepted[0].name,
+              size:  formatSize(accepted[0].size),
+          })
+        : t('toast.loadedMany', { count: accepted.length });
+    if (skipped)  msg += ` · ${t('toast.skipped',  { count: skipped })}`;
+    if (readFail) msg += ` · ${t('toast.readFail', { count: readFail })}`;
+    showToast(msg, skipped || readFail ? 5000 : 3500);
+}
+
+// ── File list ───────────────────────────────────────────────
+const filePanel = document.getElementById('file-panel');
+const fileListEl = document.getElementById('file-list');
+
+function renderFileList() {
+    filePanel.hidden = docs.length === 0;
+
+    fileListEl.innerHTML = docs.map(d => {
+        const fm = FILE_META[d.ext] || FILE_META.pdf;
+        return `<div class="file-row${d.id === activeId ? ' active' : ''}" data-id="${d.id}">
+            <input type="checkbox" class="fr-check" data-id="${d.id}"${d.selected ? ' checked' : ''}>
+            <span class="office-icon sm ${fm.cls}">${fm.badge}</span>
+            <span class="fr-name" title="${esc(d.file.name)}">${esc(d.file.name)}</span>
+            <span class="fr-size">${formatSize(d.file.size)}</span>
+            <span class="fr-status st-${d.status}">${esc(t('st.' + d.status))}</span>
+            <button class="fr-remove" data-remove="${d.id}" title="${esc(t('files.remove'))}">✕</button>
+        </div>`;
+    }).join('');
+
+    const selected = selectedDocs().length;
+    document.getElementById('fp-count').textContent =
+        t('files.count', { n: docs.length, s: selected });
+    document.getElementById('chk-all').checked = docs.length > 0 && selected === docs.length;
+
+    for (const id of ['btn-apply-all', 'btn-clear-all']) {
+        document.getElementById(id).disabled = busy || selected === 0;
+    }
+    document.getElementById('btn-remove-all').disabled = busy;
+}
+
+function renderEditingLabel() {
+    const el  = document.getElementById('form-editing');
+    const doc = activeDoc();
+
+    if (!docs.length) {
+        el.hidden = false;
+        el.textContent = t('form.noFile');
+        return;
+    }
+    if (!doc) { el.hidden = true; return; }
+
+    el.hidden = false;
+    let text = t('form.editing', { name: doc.file.name });
+    const selected = selectedDocs().length;
+    if (selected > 1) text += ` ${t('form.applyHint', { count: selected })}`;
+    el.textContent = text;
+}
+
+function setActive(id) {
+    activeId = getDoc(id) ? id : null;
+    const doc = activeDoc();
+    populateForm(doc ? doc.values : emptyValues());
+    renderFileList();
+    renderEditingLabel();
+}
+
+function removeDoc(id) {
+    const idx = docs.findIndex(d => d.id === id);
+    if (idx === -1) return;
+    docs.splice(idx, 1);
+    if (activeId === id) setActive(docs.length ? docs[Math.min(idx, docs.length - 1)].id : null);
+    else { renderFileList(); renderEditingLabel(); }
+}
+
+fileListEl.addEventListener('click', (e) => {
+    const removeBtn = e.target.closest('[data-remove]');
+    if (removeBtn) { removeDoc(Number(removeBtn.dataset.remove)); return; }
+    if (e.target.classList.contains('fr-check')) return; // handled on `change`
+    const row = e.target.closest('.file-row');
+    if (row) setActive(Number(row.dataset.id));
+});
+
+fileListEl.addEventListener('change', (e) => {
+    if (!e.target.classList.contains('fr-check')) return;
+    const doc = getDoc(Number(e.target.dataset.id));
+    if (doc) doc.selected = e.target.checked;
+    renderFileList();
+    renderEditingLabel();
+});
+
+document.getElementById('chk-all').addEventListener('change', function () {
+    docs.forEach(d => { d.selected = this.checked; });
+    renderFileList();
+    renderEditingLabel();
+});
+
+// Copy the fields the user actually filled in onto every selected file. Blank
+// fields are left alone so a partial edit never wipes the other files' data —
+// use "Clear Selected" for that.
+document.getElementById('btn-apply-all').addEventListener('click', () => {
+    const targets = selectedDocs();
+    if (!targets.length) { showToast(t('toast.noSelection')); return; }
+
+    const values = getFormValues();
+    const filled = Object.fromEntries(Object.entries(values).filter(([, v]) => v !== ''));
+    if (!Object.keys(filled).length) { showToast(t('toast.nothingToApply')); return; }
+    if ('created' in filled) filled.createdISO = values.createdISO;
+
+    for (const doc of targets) {
+        doc.values = { ...doc.values, ...filled };
+        doc.status = 'edited';
+    }
+    renderFileList();
+    showToast(t('toast.appliedAll', { count: targets.length }));
+});
+
+document.getElementById('btn-clear-all').addEventListener('click', () => {
+    const targets = selectedDocs();
+    if (!targets.length) { showToast(t('toast.noSelection')); return; }
+
+    for (const doc of targets) {
+        doc.values = emptyValues();
+        doc.status = 'edited';
+    }
+    const active = activeDoc();
+    if (active && active.selected) populateForm(active.values);
+    document.getElementById('template-select').value = '';
+    renderFileList();
+    showToast(t('toast.clearedAll', { count: targets.length }), 5000);
+});
+
+document.getElementById('btn-remove-all').addEventListener('click', () => {
+    if (!docs.length) return;
+    if (docs.some(d => d.status === 'edited') && !confirm(t('confirm.removeAll'))) return;
+    docs.length = 0;
+    setActive(null);
+    showToast(t('toast.removedAll'));
+});
+
+// ── Progress ────────────────────────────────────────────────
+const progressEl   = document.getElementById('progress');
+const progressBar  = document.getElementById('progress-bar');
+const progressText = document.getElementById('fp-progress-text');
+
+function startProgress(total) {
+    if (total < 2) return;
+    progressEl.hidden = false;
+    progressBar.style.width = '0%';
+}
+
+function stepProgress(done, total, name) {
+    if (total < 2) return;
+    progressBar.style.width = `${Math.round((done / total) * 100)}%`;
+    progressText.textContent = name
+        ? `${done + 1}/${total} · ${name}`
+        : `${done}/${total}`;
+}
+
+function endProgress() {
+    progressEl.hidden = true;
+    progressBar.style.width = '0%';
+    progressText.textContent = '';
+}
+
+function setBusy(state) {
+    busy = state;
+    document.getElementById('btn-save').disabled       = state;
+    document.getElementById('btn-save-arrow').disabled = state;
+    document.getElementById('btn-clear').disabled      = state;
+    uploadZone.style.pointerEvents = state ? 'none' : '';
+    if (docs.length) renderFileList();
 }
 
 // ── OOXML extraction ────────────────────────────────────────
@@ -1169,7 +1702,9 @@ function xmlVal(doc, localName) {
 async function extractPDF(file) {
     const bytes = await file.arrayBuffer();
     const { PDFDocument } = PDFLib;
-    const pdfDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+    // updateMetadata:false — otherwise pdf-lib stamps itself as Producer and
+    // back-fills Creator/CreationDate while loading, hiding the real values.
+    const pdfDoc = await PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false });
 
     const created = pdfDoc.getCreationDate();
 
@@ -1191,74 +1726,81 @@ async function extractPDF(file) {
 }
 
 // ── Form helpers ────────────────────────────────────────────
-function populateForm(m) {
-    const textMap = {
-        'f-title':       m.title,
-        'f-subject':     m.subject,
-        'f-author':      m.author,
-        'f-company':     m.company,
-        'f-manager':     m.manager,
-        'f-keywords':    m.keywords,
-        'f-revision':    m.revision,
-        'f-copyright':   m.copyright,
-        'f-lastmodby':   m.lastModBy,
-        'f-producer':    m.producer,
-        'f-description': m.description,
-    };
-    for (const [id, val] of Object.entries(textMap)) {
-        if (val) document.getElementById(id).value = val;
-    }
+// Maps a form value key to the input that holds it.
+const FIELD_IDS = {
+    title: 'f-title', subject: 'f-subject', author: 'f-author',
+    company: 'f-company', manager: 'f-manager', keywords: 'f-keywords',
+    created: 'f-created', category: 'f-category', revision: 'f-revision',
+    status: 'f-status', copyright: 'f-copyright', lastModBy: 'f-lastmodby',
+    producer: 'f-producer', description: 'f-description',
+};
 
-    if (m.status) {
-        const sel = document.getElementById('f-status');
-        for (const opt of sel.options) {
-            if (opt.value.toLowerCase() === m.status.toLowerCase()) { sel.value = opt.value; break; }
-        }
-    }
+function emptyValues() {
+    const v = {};
+    for (const key of Object.keys(FIELD_IDS)) v[key] = '';
+    v.createdISO = ''; // original timestamp, kept so an untouched date stays intact
+    return v;
+}
 
-    if (m.category) {
-        const sel = document.getElementById('f-category');
-        for (const opt of sel.options) {
-            if (opt.value.toLowerCase() === m.category.toLowerCase()) { sel.value = opt.value; break; }
-        }
-    }
+// Turns extracted metadata into the form's value shape: dates trimmed to the
+// day the <input type="date"> expects, dropdowns matched to a canonical option.
+function toFormValues(m) {
+    const v = emptyValues();
+    for (const key of Object.keys(FIELD_IDS)) v[key] = m[key] ? String(m[key]) : '';
 
+    v.status   = matchOption('f-status',   m.status);
+    v.category = matchOption('f-category', m.category);
+
+    v.created = '';
     if (m.created) {
-        try {
-            const d = new Date(m.created);
-            if (!isNaN(d)) document.getElementById('f-created').value = d.toISOString().slice(0, 10);
-        } catch {}
+        const d = new Date(m.created);
+        if (!isNaN(d)) {
+            v.created    = d.toISOString().slice(0, 10);
+            v.createdISO = new Date(m.created).toISOString();
+        }
+    }
+    return v;
+}
+
+function matchOption(selectId, value) {
+    if (!value) return '';
+    for (const opt of document.getElementById(selectId).options) {
+        if (opt.value && opt.value.toLowerCase() === String(value).toLowerCase()) return opt.value;
+    }
+    return '';
+}
+
+function populateForm(v) {
+    for (const [key, id] of Object.entries(FIELD_IDS)) {
+        document.getElementById(id).value = v[key] || '';
     }
 }
 
 function clearForm() {
-    ['f-title','f-subject','f-author','f-company','f-manager',
-     'f-keywords','f-revision','f-copyright','f-lastmodby',
-     'f-producer','f-description'].forEach(id => {
-        document.getElementById(id).value = '';
-    });
-    document.getElementById('f-status').value   = '';
-    document.getElementById('f-category').value = '';
-    document.getElementById('f-created').value  = '';
+    populateForm(emptyValues());
 }
 
 function getFormValues() {
-    return {
-        title:       document.getElementById('f-title').value,
-        subject:     document.getElementById('f-subject').value,
-        author:      document.getElementById('f-author').value,
-        company:     document.getElementById('f-company').value,
-        manager:     document.getElementById('f-manager').value,
-        keywords:    document.getElementById('f-keywords').value,
-        created:     document.getElementById('f-created').value,
-        category:    document.getElementById('f-category').value,
-        revision:    document.getElementById('f-revision').value,
-        status:      document.getElementById('f-status').value,
-        copyright:   document.getElementById('f-copyright').value,
-        lastModBy:   document.getElementById('f-lastmodby').value,
-        producer:    document.getElementById('f-producer').value,
-        description: document.getElementById('f-description').value,
-    };
+    const v = {};
+    for (const [key, id] of Object.entries(FIELD_IDS)) {
+        v[key] = document.getElementById(id).value;
+    }
+    return v;
+}
+
+// Every keystroke lands in the active document's own value set, so the queue
+// always holds what the user last saw for each file.
+document.getElementById('form-grid').addEventListener('input', syncFormToActive);
+document.getElementById('form-grid').addEventListener('change', syncFormToActive);
+
+function syncFormToActive() {
+    const doc = activeDoc();
+    if (!doc) return;
+    doc.values = { ...doc.values, ...getFormValues() };
+    if (doc.status !== 'edited') {
+        doc.status = 'edited';
+        renderFileList();
+    }
 }
 
 // ── Template ────────────────────────────────────────────────
@@ -1266,21 +1808,36 @@ const templateSel = document.getElementById('template-select');
 const btnRename   = document.getElementById('btn-rename');
 
 templateSel.addEventListener('change', function () {
-    const t = TEMPLATES[this.value];
+    const tpl = TEMPLATES[this.value];
     btnRename.style.display = this.value ? 'inline-flex' : 'none';
-    if (!t) return;
+    if (!tpl) return;
 
-    const fieldMap = {
-        author: 'f-author', company: 'f-company', manager: 'f-manager',
-        copyright: 'f-copyright',
-    };
-    for (const [prop, id] of Object.entries(fieldMap)) {
-        if (prop in t) document.getElementById(id).value = t[prop];
+    const name = this.options[this.selectedIndex].text;
+    // Every field the template names is overwritten, including the ones it
+    // deliberately blanks out — that is what makes it a normalizing template.
+    const patch = {};
+    for (const [key, value] of Object.entries(tpl)) {
+        if (key in FIELD_IDS) patch[key] = value;
     }
-    if (t.status)   document.getElementById('f-status').value   = t.status;
-    if (t.category) document.getElementById('f-category').value = t.category;
 
-    showToast(t('toast.templateApplied', { name: this.options[this.selectedIndex].text }));
+    if (!docs.length) {
+        populateForm({ ...getFormValues(), ...patch });
+        showToast(t('toast.templateApplied', { name }));
+        return;
+    }
+
+    const targets = selectedDocs();
+    if (!targets.length) { showToast(t('toast.noSelection')); return; }
+
+    for (const doc of targets) {
+        doc.values = { ...doc.values, ...patch };
+        doc.status = 'edited';
+    }
+
+    const active = activeDoc();
+    if (active && active.selected) populateForm(active.values);
+    renderFileList();
+    showToast(t('toast.templateAppliedMany', { name, count: targets.length }));
 });
 
 btnRename.addEventListener('click', () => {
@@ -1294,15 +1851,21 @@ btnRename.addEventListener('click', () => {
     }
 });
 
-// ── Clear ────────────────────────────────────────────────────
+// ── Clear (active document only — the queue has its own batch button) ────────
 document.getElementById('btn-clear').addEventListener('click', () => {
     clearForm();
     document.getElementById('template-select').value = '';
+    const doc = activeDoc();
+    if (doc) {
+        doc.values = emptyValues();
+        doc.status = 'edited';
+        renderFileList();
+    }
     showToast(t('toast.cleared'));
 });
 
 // ── Save ─────────────────────────────────────────────────────
-document.getElementById('btn-save').addEventListener('click', () => doSave(false));
+document.getElementById('btn-save').addEventListener('click', () => doSave('auto'));
 
 document.getElementById('btn-save-arrow').addEventListener('click', (e) => {
     e.stopPropagation();
@@ -1312,7 +1875,7 @@ document.getElementById('btn-save-arrow').addEventListener('click', (e) => {
 document.querySelectorAll('#save-menu .dropdown-item').forEach(btn => {
     btn.addEventListener('click', () => {
         document.getElementById('save-menu').classList.remove('open');
-        doSave(btn.dataset.action === 'export');
+        doSave(btn.dataset.action);
     });
 });
 
@@ -1320,113 +1883,314 @@ document.addEventListener('click', (e) => {
     if (!e.target.closest('#save-group')) document.getElementById('save-menu').classList.remove('open');
 });
 
-async function doSave(asNew) {
-    if (!currentFile) {
-        showToast(t('toast.uploadFirst'));
-        return;
+// mode: 'auto' (single file → direct download, several → ZIP) | 'download' | 'zip' | 'export'
+async function doSave(mode) {
+    if (busy) return;
+    if (!docs.length)  { showToast(t('toast.uploadFirst'));  return; }
+
+    const targets = selectedDocs();
+    if (!targets.length) { showToast(t('toast.noSelection')); return; }
+
+    let singleName = null, suffix = '';
+    if (mode === 'export') {
+        if (targets.length === 1) {
+            const name    = targets[0].file.name;
+            const base    = name.replace(/\.[^.]+$/, '');
+            const ext     = name.split('.').pop();
+            const entered = prompt(t('prompt.export'), `${base}_cleaned.${ext}`);
+            if (!entered) return;
+            singleName = entered;
+            mode = 'download';
+        } else {
+            const entered = prompt(t('prompt.exportSuffix', { count: targets.length }), '_cleaned');
+            if (entered === null) return;
+            suffix = entered;
+            mode = 'zip';
+        }
+    }
+    if (mode === 'auto') mode = targets.length > 1 ? 'zip' : 'download';
+
+    setBusy(true);
+    startProgress(targets.length);
+
+    const done = [];
+    let failed = 0;
+
+    for (let i = 0; i < targets.length; i++) {
+        const doc = targets[i];
+        stepProgress(i, targets.length, doc.file.name);
+        doc.status = 'saving';
+        renderFileList();
+        if (targets.length > 1) await yieldToPaint();
+
+        try {
+            const blob = await buildBlob(doc);
+            done.push({ doc, blob, name: singleName || addSuffix(doc.file.name, suffix) });
+            doc.status = 'saved';
+        } catch (err) {
+            console.error('Save failed:', doc.file.name, err);
+            doc.status = 'error';
+            failed++;
+        }
     }
 
-    let filename = currentFile.name;
-    if (asNew) {
-        const base    = filename.replace(/\.[^.]+$/, '');
-        const ext     = filename.split('.').pop();
-        const entered = prompt(t('prompt.export'), `${base}_cleaned.${ext}`);
-        if (!entered) return;
-        filename = entered;
-    }
-
-    const values = getFormValues();
-    let blob;
+    stepProgress(targets.length, targets.length);
 
     try {
-        if (['docx','pptx','xlsx'].includes(fileType) && currentZip) {
-            blob = await writeOOXML(currentZip, values);
-        } else if (fileType === 'pdf' && pdfBytes) {
-            blob = await writePDF(pdfBytes, values);
-        } else {
-            showToast(t('toast.noFile'));
-            return;
+        if (done.length === 1) {
+            triggerDownload(done[0].blob, done[0].name);
+            showToast(t('toast.saved', { name: done[0].name }));
+        } else if (mode === 'zip' && done.length) {
+            const bundle = new JSZip();
+            const used   = new Set();
+            for (const item of done) {
+                bundle.file(uniqueName(used, item.name), await item.blob.arrayBuffer());
+            }
+            const zipName = `metadata-cleaned-${timestamp()}.zip`;
+            triggerDownload(await bundle.generateAsync({ type: 'blob' }), zipName);
+            showToast(t('toast.savedZip', { count: done.length, name: zipName }));
+        } else if (done.length) {
+            // Spaced out because browsers throttle rapid-fire downloads.
+            for (const item of done) {
+                triggerDownload(item.blob, item.name);
+                await new Promise(r => setTimeout(r, 300));
+            }
+            showToast(t('toast.savedAll', { count: done.length }));
         }
-        triggerDownload(blob, filename);
-        showToast(t('toast.saved', { name: filename }));
     } catch (err) {
-        console.error(err);
+        console.error('Delivery failed:', err);
         showToast(t('toast.saveFail'));
     }
+
+    if (failed) {
+        showToast(done.length
+            ? t('toast.savePartial', { ok: done.length, fail: failed })
+            : t('toast.saveFail'), 5000);
+    }
+
+    endProgress();
+    setBusy(false);
+}
+
+async function buildBlob(doc) {
+    if (doc.ext === 'pdf') {
+        if (!doc.pdfBytes) throw new Error('PDF was never read successfully');
+        return writePDF(doc.pdfBytes, doc.values);
+    }
+    if (!doc.zip) throw new Error('Archive was never read successfully');
+    return writeOOXML(doc.zip, doc.ext, doc.values);
+}
+
+function addSuffix(filename, suffix) {
+    if (!suffix) return filename;
+    const dot = filename.lastIndexOf('.');
+    return dot === -1
+        ? filename + suffix
+        : filename.slice(0, dot) + suffix + filename.slice(dot);
+}
+
+// Same filename twice in one archive would silently overwrite the first entry.
+function uniqueName(used, name) {
+    if (!used.has(name)) { used.add(name); return name; }
+    const dot  = name.lastIndexOf('.');
+    const base = dot === -1 ? name : name.slice(0, dot);
+    const ext  = dot === -1 ? ''   : name.slice(dot);
+    let n = 2, candidate;
+    do { candidate = `${base} (${n++})${ext}`; } while (used.has(candidate));
+    used.add(candidate);
+    return candidate;
+}
+
+function timestamp() {
+    return new Date().toISOString().slice(0, 16).replace('T', '-').replace(':', '');
 }
 
 // ── OOXML write ──────────────────────────────────────────────
-async function writeOOXML(zip, v) {
+const MIME = {
+    docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+    xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+};
+
+const OOXML_NS = {
+    dc:      'http://purl.org/dc/elements/1.1/',
+    cp:      'http://schemas.openxmlformats.org/package/2006/metadata/core-properties',
+    dcterms: 'http://purl.org/dc/terms/',
+    xsi:     'http://www.w3.org/2001/XMLSchema-instance',
+};
+
+// Placement for properties the document does not carry yet. app.xml is declared
+// as an xsd:sequence, so a new element there must land in its proper slot;
+// core.xml is an xsd:all and tolerates any order, but is kept tidy the same way.
+const CORE_ORDER = ['category', 'contentStatus', 'created', 'creator', 'description',
+                    'identifier', 'keywords', 'language', 'lastModifiedBy', 'lastPrinted',
+                    'modified', 'revision', 'subject', 'title', 'version'];
+const APP_ORDER  = ['Template', 'Manager', 'Company', 'Pages', 'Words', 'Characters',
+                    'PresentationFormat', 'Lines', 'Paragraphs', 'Slides', 'Notes', 'TotalTime',
+                    'HiddenSlides', 'MMClips', 'ScaleCrop', 'HeadingPairs', 'TitlesOfParts',
+                    'LinksUpToDate', 'CharactersWithSpaces', 'SharedDoc', 'HyperlinkBase',
+                    'HLinks', 'HyperlinksChanged', 'DigSig', 'Application', 'AppVersion',
+                    'DocSecurity'];
+
+const W3CDTF = ' xsi:type="dcterms:W3CDTF"';
+
+async function writeOOXML(zip, ext, v) {
     const coreFile = zip.file('docProps/core.xml');
     if (coreFile) {
+        const ctx = { order: CORE_ORDER, root: 'coreProperties' };
         let xml = await coreFile.async('text');
-        xml = patchXml(xml, 'title',          v.title);
-        xml = patchXml(xml, 'subject',        v.subject);
-        xml = patchXml(xml, 'creator',        v.author);
-        xml = patchXml(xml, 'keywords',       v.keywords);
-        xml = patchXml(xml, 'description',    v.description);
-        xml = patchXml(xml, 'category',       v.category);
-        xml = patchXml(xml, 'revision',       v.revision);
-        xml = patchXml(xml, 'contentStatus',  v.status);
-        xml = patchXml(xml, 'rights',         v.copyright);
-        xml = patchXml(xml, 'lastModifiedBy', v.lastModBy);
-        if (v.created) {
-            try {
-                xml = patchXml(xml, 'created',  new Date(v.created).toISOString());
-                xml = patchXml(xml, 'modified', new Date().toISOString());
-            } catch {}
-        }
+        xml = setXmlField(xml, ctx, 'title',          'dc', v.title);
+        xml = setXmlField(xml, ctx, 'subject',        'dc', v.subject);
+        xml = setXmlField(xml, ctx, 'creator',        'dc', v.author);
+        xml = setXmlField(xml, ctx, 'description',    'dc', v.description);
+        xml = setXmlField(xml, ctx, 'keywords',       'cp', v.keywords);
+        xml = setXmlField(xml, ctx, 'category',       'cp', v.category);
+        xml = setXmlField(xml, ctx, 'contentStatus',  'cp', v.status);
+        xml = setXmlField(xml, ctx, 'revision',       'cp', v.revision);
+        xml = setXmlField(xml, ctx, 'lastModifiedBy', 'cp', v.lastModBy);
+        xml = setXmlField(xml, ctx, 'rights',         'dc', v.copyright);
+
+        const created = resolveCreated(v);
+        xml = setXmlField(xml, ctx, 'created',  'dcterms', created, W3CDTF);
+        xml = setXmlField(xml, ctx, 'modified', 'dcterms',
+                          created ? new Date().toISOString() : '', W3CDTF);
+
         zip.file('docProps/core.xml', xml);
     }
 
     const appFile = zip.file('docProps/app.xml');
     if (appFile) {
+        const ctx = { order: APP_ORDER, root: 'Properties' };
         let xml = await appFile.async('text');
-        xml = patchXml(xml, 'Company',     v.company);
-        xml = patchXml(xml, 'Manager',     v.manager);
-        xml = patchXml(xml, 'Application', v.producer);
+        xml = setXmlField(xml, ctx, 'Company',     '', v.company);
+        xml = setXmlField(xml, ctx, 'Manager',     '', v.manager);
+        xml = setXmlField(xml, ctx, 'Application', '', v.producer);
         zip.file('docProps/app.xml', xml);
     }
 
-    const mimeTypes = {
-        docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-        pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-        xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-    };
-
-    return zip.generateAsync({ type: 'blob', mimeType: mimeTypes[fileType] });
+    return zip.generateAsync({ type: 'blob', mimeType: MIME[ext] });
 }
 
-// Regex-based XML field patcher — namespace-agnostic, preserves original formatting.
-function patchXml(xml, localName, value) {
+// Keeps the original timestamp when the user did not touch the date, since the
+// date input only carries day precision.
+function resolveCreated(v) {
+    if (!v.created) return '';
+    if (v.createdISO && v.createdISO.slice(0, 10) === v.created) return v.createdISO;
+    const d = new Date(v.created);
+    return isNaN(d) ? '' : d.toISOString();
+}
+
+// ── Regex-based XML field editor ─────────────────────────────
+// Namespace-agnostic and formatting-preserving: replaces the value in place if
+// the property exists, creates it if not, and drops the element when cleared.
+function setXmlField(xml, ctx, localName, nsKey, value, attrs = '') {
     if (value === undefined) return xml;
-    const safe = String(value)
-        .replace(/&/g,'&amp;').replace(/</g,'&lt;')
-        .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
-    const rx = new RegExp(
-        `(<(?:[\\w.-]+:)?${localName}(?:\\s[^>]*)?>)[^<]*(</(?:[\\w.-]+:)?${localName}>)`, 'i'
-    );
-    return xml.replace(rx, `$1${safe}$2`);
+    if (value === '') return removeXmlField(xml, localName);
+
+    const safe = escXml(value);
+    const pair = pairRx(localName);
+    if (pair.test(xml)) return xml.replace(pair, (m, open, body, close) => open + safe + close);
+
+    const self = selfRx(localName);
+    if (self.test(xml)) {
+        return xml.replace(self, (m, found) => {
+            const name = qualify(xml, nsKey, localName);
+            return `<${name}${found || attrs}>${safe}</${name}>`;
+        });
+    }
+
+    let out = ensureNs(xml, nsKey, ctx.root);
+    if (nsKey === 'dcterms') out = ensureNs(out, 'xsi', ctx.root);
+    const name = qualify(out, nsKey, localName);
+    return insertOrdered(out, ctx.order, localName, `<${name}${attrs}>${safe}</${name}>`, ctx.root);
 }
+
+function removeXmlField(xml, localName) {
+    const pair = pairRx(localName);
+    if (pair.test(xml)) return xml.replace(pair, '');
+    const self = selfRx(localName);
+    if (self.test(xml)) return xml.replace(self, '');
+    return xml;
+}
+
+function pairRx(localName) {
+    return new RegExp(
+        `(<(?:[\\w.-]+:)?${localName}(?:\\s[^>]*)?>)([\\s\\S]*?)(</(?:[\\w.-]+:)?${localName}>)`, 'i');
+}
+
+function selfRx(localName) {
+    return new RegExp(`<(?:[\\w.-]+:)?${localName}(\\s[^>]*?)?/>`, 'i');
+}
+
+// Reuses whatever prefix the document declared for the namespace, falling back
+// to the conventional one.
+function qualify(xml, nsKey, localName) {
+    if (!nsKey) return localName;
+    const uri = OOXML_NS[nsKey];
+    const m = uri && xml.match(new RegExp(`xmlns:([\\w.-]+)\\s*=\\s*"${escRx(uri)}"`));
+    return `${m ? m[1] : nsKey}:${localName}`;
+}
+
+function ensureNs(xml, nsKey, rootLocal) {
+    const uri = OOXML_NS[nsKey];
+    if (!uri || xml.includes(`"${uri}"`)) return xml;
+    return xml.replace(new RegExp(`(<(?:[\\w.-]+:)?${rootLocal}\\b)`, 'i'),
+                       `$1 xmlns:${nsKey}="${uri}"`);
+}
+
+function insertOrdered(xml, order, localName, element, rootLocal) {
+    const idx = order.indexOf(localName);
+    // A property outside the schema sequence (dc:rights) is only ever updated in
+    // place — inventing it could make Office flag the part as corrupt.
+    if (idx === -1) return xml;
+    for (let i = idx + 1; i < order.length; i++) {
+        const m = xml.match(new RegExp(`<(?:[\\w.-]+:)?${order[i]}[\\s/>]`, 'i'));
+        if (m) return xml.slice(0, m.index) + element + xml.slice(m.index);
+    }
+    const close = xml.match(new RegExp(`</(?:[\\w.-]+:)?${rootLocal}>`, 'i'));
+    return close ? xml.slice(0, close.index) + element + xml.slice(close.index) : xml;
+}
+
+function escXml(value) {
+    return String(value)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+}
+
+function escRx(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 
 // ── PDF write via pdf-lib ────────────────────────────────────
 async function writePDF(bytes, v) {
     const { PDFDocument } = PDFLib;
-    const pdfDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+    const pdfDoc = await PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false });
 
-    if (v.title)       pdfDoc.setTitle(v.title);
-    if (v.author)      pdfDoc.setAuthor(v.author);
-    if (v.subject)     pdfDoc.setSubject(v.subject);
-    if (v.keywords)    pdfDoc.setKeywords(v.keywords.split(',').map(k => k.trim()).filter(Boolean));
-    if (v.producer)    pdfDoc.setProducer(v.producer);
-    if (v.description) pdfDoc.setSubject(v.description); // no separate Description in PDF spec; Subject is closest
-    if (v.created) {
-        try { pdfDoc.setCreationDate(new Date(v.created)); } catch {}
-    }
+    // Written unconditionally so a blank field really erases the existing entry.
+    pdfDoc.setTitle(v.title || '');
+    pdfDoc.setAuthor(v.author || '');
+    pdfDoc.setSubject(v.description || v.subject || ''); // PDF has no separate Description
+    pdfDoc.setKeywords(v.keywords ? v.keywords.split(',').map(k => k.trim()).filter(Boolean) : []);
+    pdfDoc.setProducer(v.producer || '');
+    // Creator is only touched when clearing, so a distinct authoring tool name
+    // is not overwritten by the Producer value shown in the form.
+    if (!v.producer) pdfDoc.setCreator('');
+
+    const created = resolveCreated(v);
+    if (created) pdfDoc.setCreationDate(new Date(created));
+    else deletePdfInfoKey(pdfDoc, 'CreationDate');
     pdfDoc.setModificationDate(new Date());
 
     const saved = await pdfDoc.save();
     return new Blob([saved], { type: 'application/pdf' });
+}
+
+// pdf-lib has no "unset" API, so the Info dictionary entry is dropped directly.
+function deletePdfInfoKey(pdfDoc, key) {
+    try {
+        const info = pdfDoc.context.lookup(pdfDoc.context.trailerInfo.Info);
+        if (info) info.delete(PDFLib.PDFName.of(key));
+    } catch (err) {
+        console.warn(`Could not remove PDF ${key}:`, err);
+    }
 }
 
 function triggerDownload(blob, filename) {
@@ -1447,6 +2211,10 @@ function showToast(msg, ms = 3500) {
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.add('hidden'), ms);
 }
+
+// ── Init ─────────────────────────────────────────────────────
+renderFileList();
+renderEditingLabel();
 </script>
 </body>
 </html>
