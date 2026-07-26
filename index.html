@@ -27,7 +27,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Metadata Cleaner &amp; Editor v0_5</title>
+    <title>Metadata Cleaner &amp; Editor v0_6</title>
     <!-- JSZip 3.10.1 — MIT License — Copyright (c) 2009-2016 Stuart Knightley et al. -->
     <script src="vendor/jszip.min.js"></script>
     <!-- pdf-lib 1.17.1 — MIT License — Copyright (c) 2019 Andrew Duncanu -->
@@ -600,15 +600,16 @@
     <header class="app-header">
         <div class="header-text">
             <h1 data-i18n="app.name">Metadata Cleaner &amp; Editor</h1>
-            <p>v0_5</p>
+            <p>v0_6</p>
         </div>
         <div class="header-right">
-        <select id="lang-select" class="lang-select" title="Language / Idioma / Langue / Sprache / Lingua">
+        <select id="lang-select" class="lang-select" title="Language / Idioma / Langue / Sprache / Lingua / 语言">
             <option value="en">English</option>
             <option value="es">Español</option>
             <option value="fr">Français</option>
             <option value="de">Deutsch</option>
             <option value="it">Italiano</option>
+            <option value="zh">简体中文</option>
         </select>
         <!-- Robot avatar -->
         <svg class="avatar" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -876,7 +877,7 @@
 </div><!-- /card -->
 
 <p style="text-align:center;margin-top:1.25rem;font-size:11px;color:#9fa8da;letter-spacing:0.04em;">
-    <span data-i18n="app.name">Metadata Cleaner &amp; Editor</span> v0_5 &nbsp;·&nbsp; MIT License &nbsp;·&nbsp; Copyright &copy; 2026 Todd Holloway
+    <span data-i18n="app.name">Metadata Cleaner &amp; Editor</span> v0_6 &nbsp;·&nbsp; MIT License &nbsp;·&nbsp; Copyright &copy; 2026 Todd Holloway
 </p>
 
 <script>
@@ -1309,6 +1310,91 @@ const I18N = {
         'prompt.exportSuffix': 'Suffisso da aggiungere a tutti i {count} file:',
         'confirm.removeAll': 'Rimuovere tutti i file dall’elenco? Le modifiche non salvate andranno perse.',
     },
+    zh: {
+        'app.name': '元数据清理与编辑器',
+        'upload.drag': '将文件拖放到此处 ',
+        'upload.or': '或 ',
+        'upload.click': '点击上传',
+        'upload.formats': '支持的格式：',
+        'upload.multi': '可以一次选择多个文件——每个文件都保留自己的元数据。',
+        'files.selectAll': '全选',
+        'files.count': '{n} 个文件 · 已选 {s} 个',
+        'files.applyAll': '应用到所选文件',
+        'files.applyAllTitle': '将上方已填写的字段复制到每个选中的文件',
+        'files.clearAll': '清除所选文件',
+        'files.clearAllTitle': '删除所有选中文件的全部元数据',
+        'files.removeAll': '全部移除',
+        'files.remove': '从列表中移除',
+        'st.ready': '就绪', 'st.edited': '已编辑', 'st.saving': '保存中',
+        'st.saved': '已保存', 'st.error': '错误',
+        'template.label': '应用模板',
+        'template.placeholder': '— 选择模板以自动填写字段 —',
+        'template.t1': '模板 1',
+        'template.t2': '模板 2',
+        'template.renameTitle': '重命名此模板',
+        'template.hint': '覆盖所有选中文件中的对应字段',
+        'form.heading': '编辑文档元数据',
+        'form.sub': '请检查并更新以下文档属性。',
+        'form.editing': '正在编辑 {name}——更改仅影响此文件。',
+        'form.applyHint': '使用“应用到所选文件”将这些字段复制到全部 {count} 个选中的文件。',
+        'form.noFile': '请上传文档以开始编辑其元数据。',
+        'label.title': '标题：',            'ph.title': '文档标题',
+        'label.subject': '主题：',          'ph.subject': '文档的主题或题材',
+        'label.author': '作者：',           'ph.author': '作者姓名',
+        'label.keywords': '关键词：',       'ph.keywords': '关键词1，关键词2',
+        'label.company': '公司：',          'ph.company': '组织名称',
+        'label.manager': '主管：',          'ph.manager': '主管姓名',
+        'label.category': '类别：',
+        'label.status': '状态：',
+        'label.copyright': '版权：',        'ph.copyright': '© 2026 公司名称',
+        'label.revision': '修订号：',       'ph.revision': '例如 3',
+        'label.created': '创建日期：',
+        'label.lastmodby': '最后修改者：',  'ph.lastmodby': '用户名或姓名',
+        'label.producer': '生成程序 / 应用：', 'ph.producer': '例如 Microsoft Word、Adobe Acrobat',
+        'label.description': '描述 / 备注：',
+        'ph.description': '文件中嵌入的内部说明、摘要或备注',
+        'div.org': '组织',
+        'div.class': '分类',
+        'div.dates': '日期与跟踪',
+        'div.software': '软件痕迹',
+        'div.desc': '描述',
+        'select.placeholder': '— 请选择 —',
+        'cat.business': '商务', 'cat.confidential': '机密', 'cat.external': '外部',
+        'cat.internal': '内部', 'cat.legal': '法务', 'cat.public': '公开', 'cat.technical': '技术',
+        'status.draft': '草稿', 'status.inreview': '审核中', 'status.final': '定稿',
+        'status.approved': '已批准', 'status.archived': '已归档',
+        'act.clear': '清除元数据',
+        'act.save': '保存更改',
+        'act.more': '更多选项',
+        'act.download': '下载修改后的文件', 'act.downloadSub': '保留原始文件名',
+        'act.zip': '全部打包为 ZIP 下载',   'act.zipSub': '所有选中文件打包成一个压缩包',
+        'act.export': '导出为新文件…',      'act.exportSub': '选择新的文件名',
+        'toast.unsupported': '不支持的格式——请上传 .docx、.pptx、.xlsx 或 .pdf 文件',
+        'toast.readFail': '无法读取 {count} 个文件的元数据——请手动填写字段。',
+        'toast.loaded': '✓ 已加载 {label}：{name}（{size}）',
+        'toast.loadedMany': '✓ 已加载 {count} 个文件',
+        'toast.skipped': '已跳过 {count} 个（不支持）',
+        'toast.templateApplied': '已应用模板“{name}”',
+        'toast.templateAppliedMany': '已将模板“{name}”应用到 {count} 个文件',
+        'toast.renamed': '已重命名为“{name}”',
+        'toast.cleared': '已清除所有元数据字段',
+        'toast.appliedAll': '已将字段应用到 {count} 个文件',
+        'toast.nothingToApply': '请先填写至少一个字段，再应用到其他文件。',
+        'toast.clearedAll': '已清除 {count} 个文件的元数据——保存后写入更改',
+        'toast.removedAll': '文件列表已清空',
+        'toast.uploadFirst': '请先上传文件，再保存更改。',
+        'toast.noSelection': '请先在列表中勾选至少一个文件。',
+        'toast.noFile': '未加载任何文件——请先上传文件。',
+        'toast.saved': '✓ 已保存为“{name}”',
+        'toast.savedAll': '✓ 已保存 {count} 个文件',
+        'toast.savedZip': '✓ 已将 {count} 个文件保存到“{name}”',
+        'toast.saveFail': '保存失败——请查看浏览器控制台了解详情。',
+        'toast.savePartial': '{ok} 个已保存，{fail} 个失败——请查看浏览器控制台。',
+        'prompt.rename': '重命名模板：',
+        'prompt.export': '导出为：',
+        'prompt.exportSuffix': '要添加到全部 {count} 个文件的文件名后缀：',
+        'confirm.removeAll': '要从列表中移除所有文件吗？未保存的更改将丢失。',
+    },
 };
 
 let lang = 'en';
@@ -1322,7 +1408,7 @@ function t(key, vars) {
 function applyLang(code) {
     lang = I18N[code] ? code : 'en';
     document.documentElement.lang = lang;
-    document.title = `${t('app.name')} v0_5`;
+    document.title = `${t('app.name')} v0_6`;
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
         // Renamed templates keep their user-chosen name across language switches.
@@ -1397,8 +1483,13 @@ function esc(s) {
 }
 
 // Lets the browser paint status badges and the progress bar between files.
+// A timeout fallback keeps batches processing in a hidden tab, where
+// requestAnimationFrame never fires.
 function yieldToPaint() {
-    return new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+    return new Promise(resolve => {
+        const fallback = setTimeout(resolve, 50);
+        requestAnimationFrame(() => { clearTimeout(fallback); setTimeout(resolve, 0); });
+    });
 }
 
 // ── Upload Zone ─────────────────────────────────────────────
@@ -1592,7 +1683,14 @@ document.getElementById('btn-apply-all').addEventListener('click', () => {
     const values = getFormValues();
     const filled = Object.fromEntries(Object.entries(values).filter(([, v]) => v !== ''));
     if (!Object.keys(filled).length) { showToast(t('toast.nothingToApply')); return; }
-    if ('created' in filled) filled.createdISO = values.createdISO;
+    // The form itself has no createdISO; the active document carries it. Copy it
+    // along when the date shown is that document's own, so the original time of
+    // day survives; a freshly typed date has no time to preserve.
+    if ('created' in filled) {
+        const src = activeDoc();
+        filled.createdISO = (src && src.values.created === filled.created)
+            ? src.values.createdISO : '';
+    }
 
     for (const doc of targets) {
         doc.values = { ...doc.values, ...filled };

@@ -1,4 +1,4 @@
-# Metadata Cleaner & Editor (v0_5)
+# Metadata Cleaner & Editor (v0_6)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
@@ -21,7 +21,7 @@ Every `.docx`, `.pptx`, `.xlsx`, and `.pdf` file carries invisible metadata: aut
 - **Apply a template** to normalize fields in one click (useful for consistent company-wide standards)
 - **Save the cleaned files** — original filenames, a renamed copy, or one ZIP for the whole batch
 - Do all of this **entirely in your browser**, with no data ever sent to a server
-- Use the interface in **English, Spanish, French, German, or Italian**
+- Use the interface in **English, Spanish, French, German, Italian, or Simplified Chinese**
 
 ---
 
@@ -44,7 +44,7 @@ Nothing is written until you save, and the original files on disk are never modi
 
 ## Languages
 
-The entire interface — labels, placeholders, dropdown options, buttons, and status messages — is available in five languages:
+The entire interface — labels, placeholders, dropdown options, buttons, and status messages — is available in six languages:
 
 | Language | Code |
 |----------|------|
@@ -53,6 +53,7 @@ The entire interface — labels, placeholders, dropdown options, buttons, and st
 | Français | `fr` |
 | Deutsch  | `de` |
 | Italiano | `it` |
+| 简体中文 | `zh` |
 
 The app auto-detects your browser language on first visit. You can switch at any time with the language selector in the header; the choice is remembered (localStorage) and can also be forced via a URL parameter, e.g. `index.html?lang=de`.
 

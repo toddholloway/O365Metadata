@@ -4,6 +4,17 @@ All notable changes to Metadata Cleaner & Editor are documented here.
 
 ---
 
+## [v0_6] — 2026-07-26
+
+### Added
+- **Simplified Chinese (简体中文, `zh`)** as the sixth interface language, covering every label, placeholder, dropdown, toast, and prompt.
+
+### Fixed
+- **Batch processing no longer pauses in a hidden tab.** Reading or saving several files yielded to the browser via `requestAnimationFrame`, which never fires while the tab is in the background; a timeout fallback now keeps the batch moving.
+- **"Apply to Selected" keeps the created date's time of day.** The copied date lost its original timestamp because the form snapshot never carried it; it is now taken from the active document when the date shown is unchanged.
+
+---
+
 ## [v0_5] — 2026-07-26
 
 ### Added
