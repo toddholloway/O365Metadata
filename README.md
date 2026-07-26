@@ -46,14 +46,14 @@ Nothing is written until you save, and the original files on disk are never modi
 
 The entire interface — labels, placeholders, dropdown options, buttons, and status messages — is available in six languages:
 
-| Language | Code |
-|----------|------|
-| English  | `en` (default) |
-| Español  | `es` |
-| Français | `fr` |
-| Deutsch  | `de` |
-| Italiano | `it` |
-| 简体中文 | `zh` |
+| Language | Code | Screenshot |
+|----------|------|------------|
+| English  | `en` (default) | [ui-en.jpg](screenshots/ui-en.jpg) |
+| Español  | `es` | [ui-es.jpg](screenshots/ui-es.jpg) |
+| Français | `fr` | [ui-fr.jpg](screenshots/ui-fr.jpg) |
+| Deutsch  | `de` | [ui-de.jpg](screenshots/ui-de.jpg) |
+| Italiano | `it` | [ui-it.jpg](screenshots/ui-it.jpg) |
+| 简体中文 | `zh` | [ui-zh.jpg](screenshots/ui-zh.jpg) |
 
 The app auto-detects your browser language on first visit. You can switch at any time with the language selector in the header; the choice is remembered (localStorage) and can also be forced via a URL parameter, e.g. `index.html?lang=de`.
 
