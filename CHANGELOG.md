@@ -4,6 +4,29 @@ All notable changes to Metadata Cleaner & Editor are documented here.
 
 ---
 
+## [v0_5] — 2026-07-26
+
+### Added
+- **Multi-document upload** — drop or pick any number of files at once. Each one is parsed on load and listed in a new queue panel showing its type, size, and status (Ready / Edited / Saving / Saved / Error).
+- **Per-file metadata** — click a row to load that document into the form. Every file keeps its own field values, so editing one never touches the others.
+- **Apply to Selected** — copies the fields currently shown in the form onto every ticked file. Blank fields are left alone so a partial edit cannot wipe metadata you did not mean to change.
+- **Clear Selected** — erases every metadata field of all ticked files in one action; saving then writes the cleaned documents.
+- **Templates now apply to the whole selection** instead of only the document on screen, overwriting every field the template names (including the ones it deliberately blanks) and leaving unmentioned fields alone.
+- **Batch saving** — a single file downloads directly as before, while several files are bundled into one `metadata-cleaned-<timestamp>.zip`. The save menu also offers individual downloads and an export that applies a filename suffix to every file.
+- **Progress feedback** while reading or writing a batch, plus tick boxes, a select-all toggle, per-row removal, and Remove All.
+- Localized all new interface text in the five supported languages.
+
+### Fixed
+- **Properties missing from a document are now created** instead of silently ignored. Previously only fields that already existed in `core.xml` / `app.xml` could be written, so setting e.g. Company or Category on a freshly created document did nothing. New elements are inserted with the correct namespace prefix and placement (`app.xml` is an `xsd:sequence`), declaring `dcterms` / `xsi` when needed.
+- **Clearing a field now removes the property** rather than leaving an empty element behind.
+- **PDF metadata could not be cleared** — blank fields were skipped on save, so the original Title, Author, Subject, Keywords and creation date survived. Cleared fields are now written out empty and `/CreationDate` is removed.
+- **pdf-lib overwrote PDF metadata on load**, stamping itself as `/Producer` and back-filling `/Creator` and `/CreationDate`. The Producer / App field therefore showed and saved `pdf-lib (…)` instead of the document's real value. Both load calls now pass `updateMetadata: false`.
+- **Applying a template threw an error** instead of showing its confirmation, because a local variable shadowed the translation helper `t`.
+- **Created Date no longer loses its time of day** on save when the date itself was not changed.
+- Saving a document no longer depends on which file was loaded last (the output MIME type was read from a global instead of the file being written).
+
+---
+
 ## [v0_4] — 2026-07-26
 
 ### Added
