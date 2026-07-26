@@ -27,7 +27,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Metadata Cleaner &amp; Editor v0_3</title>
+    <title>Metadata Cleaner &amp; Editor v0_4</title>
     <!-- JSZip 3.10.1 — MIT License — Copyright (c) 2009-2016 Stuart Knightley et al. -->
     <script src="vendor/jszip.min.js"></script>
     <!-- pdf-lib 1.17.1 — MIT License — Copyright (c) 2019 Andrew Duncanu -->
@@ -81,6 +81,27 @@
 
         /* Robot avatar SVG */
         .avatar { width: 78px; height: 78px; flex-shrink: 0; }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-shrink: 0;
+        }
+
+        .lang-select {
+            padding: 0.35rem 0.5rem;
+            border: 1px solid #c5cae9;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #374151;
+            background: white;
+            cursor: pointer;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .lang-select:focus { border-color: #5c6bc0; }
 
         /* ── Upload Zone ────────────────────────────────── */
         .upload-zone {
@@ -432,9 +453,17 @@
     <!-- ── Header ───────────────────────────────────────── -->
     <header class="app-header">
         <div class="header-text">
-            <h1>Metadata Cleaner &amp; Editor</h1>
-            <p>v0_3</p>
+            <h1 data-i18n="app.name">Metadata Cleaner &amp; Editor</h1>
+            <p>v0_4</p>
         </div>
+        <div class="header-right">
+        <select id="lang-select" class="lang-select" title="Language / Idioma / Langue / Sprache / Lingua">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="it">Italiano</option>
+        </select>
         <!-- Robot avatar -->
         <svg class="avatar" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -479,6 +508,7 @@
             <circle cx="50" cy="11" r="5" fill="#5c6bc0"/>
             <circle cx="50" cy="11" r="2.5" fill="#80cbc4"/>
         </svg>
+        </div>
     </header>
 
     <!-- ── Upload Zone ───────────────────────────────────── -->
@@ -503,13 +533,13 @@
         </div>
 
         <p class="upload-label">
-            <span class="drag-text">Drag &amp; Drop your files here </span>
-            <span class="or-text">or </span>
-            <span class="click-text">Click to Upload</span>
+            <span class="drag-text" data-i18n="upload.drag">Drag &amp; Drop your files here </span>
+            <span class="or-text" data-i18n="upload.or">or </span>
+            <span class="click-text" data-i18n="upload.click">Click to Upload</span>
         </p>
 
         <div class="format-row">
-            <span class="format-label">Supported Formats:</span>
+            <span class="format-label" data-i18n="upload.formats">Supported Formats:</span>
             <span class="office-icon icon-word">W</span>
             <span class="office-icon icon-ppt">P</span>
             <span class="office-icon icon-excel">X</span>
@@ -519,118 +549,118 @@
 
     <!-- ── Template selector ─────────────────────────────── -->
     <div class="template-row">
-        <label for="template-select">Apply Template</label>
+        <label for="template-select" data-i18n="template.label">Apply Template</label>
         <select id="template-select" class="template-select">
-            <option value="">— Select a template to auto-fill fields —</option>
-            <option value="t1">Template 1</option>
-            <option value="t2">Template 2</option>
+            <option value="" data-i18n="template.placeholder">— Select a template to auto-fill fields —</option>
+            <option value="t1" data-i18n="template.t1">Template 1</option>
+            <option value="t2" data-i18n="template.t2">Template 2</option>
         </select>
-        <button class="btn-rename" id="btn-rename" title="Rename this template" style="display:none">✏</button>
-        <span class="template-hint">Overwrites matching fields</span>
+        <button class="btn-rename" id="btn-rename" title="Rename this template" data-i18n-title="template.renameTitle" style="display:none">✏</button>
+        <span class="template-hint" data-i18n="template.hint">Overwrites matching fields</span>
     </div>
 
     <!-- ── Form ──────────────────────────────────────────── -->
     <div class="form-section">
-        <h2 class="form-heading">Edit Document Metadata</h2>
-        <p class="form-sub">Review and update the document properties below.</p>
+        <h2 class="form-heading" data-i18n="form.heading">Edit Document Metadata</h2>
+        <p class="form-sub" data-i18n="form.sub">Review and update the document properties below.</p>
 
         <div class="form-grid">
 
             <!-- ── Core identity ── -->
             <div class="form-field">
-                <label for="f-title">Title:</label>
-                <input type="text" id="f-title" placeholder="Document title">
+                <label for="f-title" data-i18n="label.title">Title:</label>
+                <input type="text" id="f-title" placeholder="Document title" data-i18n-ph="ph.title">
             </div>
             <div class="form-field">
-                <label for="f-subject">Subject:</label>
-                <input type="text" id="f-subject" placeholder="Document subject or topic">
+                <label for="f-subject" data-i18n="label.subject">Subject:</label>
+                <input type="text" id="f-subject" placeholder="Document subject or topic" data-i18n-ph="ph.subject">
             </div>
 
             <div class="form-field">
-                <label for="f-author">Author:</label>
-                <input type="text" id="f-author" placeholder="Author name">
+                <label for="f-author" data-i18n="label.author">Author:</label>
+                <input type="text" id="f-author" placeholder="Author name" data-i18n-ph="ph.author">
             </div>
             <div class="form-field">
-                <label for="f-keywords">Keywords:</label>
-                <input type="text" id="f-keywords" placeholder="keyword1, keyword2">
+                <label for="f-keywords" data-i18n="label.keywords">Keywords:</label>
+                <input type="text" id="f-keywords" placeholder="keyword1, keyword2" data-i18n-ph="ph.keywords">
             </div>
 
             <!-- ── Organization ── -->
-            <div class="form-divider"><span>Organization</span><hr></div>
+            <div class="form-divider"><span data-i18n="div.org">Organization</span><hr></div>
 
             <div class="form-field">
-                <label for="f-company">Company:</label>
-                <input type="text" id="f-company" placeholder="Organization name">
+                <label for="f-company" data-i18n="label.company">Company:</label>
+                <input type="text" id="f-company" placeholder="Organization name" data-i18n-ph="ph.company">
             </div>
             <div class="form-field">
-                <label for="f-manager">Manager:</label>
-                <input type="text" id="f-manager" placeholder="Manager name">
+                <label for="f-manager" data-i18n="label.manager">Manager:</label>
+                <input type="text" id="f-manager" placeholder="Manager name" data-i18n-ph="ph.manager">
             </div>
 
             <!-- ── Classification ── -->
-            <div class="form-divider"><span>Classification</span><hr></div>
+            <div class="form-divider"><span data-i18n="div.class">Classification</span><hr></div>
 
             <div class="form-field">
-                <label for="f-category">Category:</label>
+                <label for="f-category" data-i18n="label.category">Category:</label>
                 <select id="f-category">
-                    <option value="">— Select —</option>
-                    <option value="Business">Business</option>
-                    <option value="Confidential">Confidential</option>
-                    <option value="External">External</option>
-                    <option value="Internal">Internal</option>
-                    <option value="Legal">Legal</option>
-                    <option value="Public">Public</option>
-                    <option value="Technical">Technical</option>
+                    <option value="" data-i18n="select.placeholder">— Select —</option>
+                    <option value="Business" data-i18n="cat.business">Business</option>
+                    <option value="Confidential" data-i18n="cat.confidential">Confidential</option>
+                    <option value="External" data-i18n="cat.external">External</option>
+                    <option value="Internal" data-i18n="cat.internal">Internal</option>
+                    <option value="Legal" data-i18n="cat.legal">Legal</option>
+                    <option value="Public" data-i18n="cat.public">Public</option>
+                    <option value="Technical" data-i18n="cat.technical">Technical</option>
                 </select>
             </div>
             <div class="form-field">
-                <label for="f-status">Status:</label>
+                <label for="f-status" data-i18n="label.status">Status:</label>
                 <select id="f-status">
-                    <option value="">— Select —</option>
-                    <option value="Draft">Draft</option>
-                    <option value="In Review">In Review</option>
-                    <option value="Final">Final</option>
-                    <option value="Approved">Approved</option>
-                    <option value="Archived">Archived</option>
+                    <option value="" data-i18n="select.placeholder">— Select —</option>
+                    <option value="Draft" data-i18n="status.draft">Draft</option>
+                    <option value="In Review" data-i18n="status.inreview">In Review</option>
+                    <option value="Final" data-i18n="status.final">Final</option>
+                    <option value="Approved" data-i18n="status.approved">Approved</option>
+                    <option value="Archived" data-i18n="status.archived">Archived</option>
                 </select>
             </div>
 
             <div class="form-field">
-                <label for="f-copyright">Copyright:</label>
-                <input type="text" id="f-copyright" placeholder="© 2026 Company Name">
+                <label for="f-copyright" data-i18n="label.copyright">Copyright:</label>
+                <input type="text" id="f-copyright" placeholder="© 2026 Company Name" data-i18n-ph="ph.copyright">
             </div>
             <div class="form-field">
-                <label for="f-revision">Revision Number:</label>
-                <input type="text" id="f-revision" placeholder="e.g. 3">
+                <label for="f-revision" data-i18n="label.revision">Revision Number:</label>
+                <input type="text" id="f-revision" placeholder="e.g. 3" data-i18n-ph="ph.revision">
             </div>
 
             <!-- ── Dates & tracking ── -->
-            <div class="form-divider"><span>Dates &amp; Tracking</span><hr></div>
+            <div class="form-divider"><span data-i18n="div.dates">Dates &amp; Tracking</span><hr></div>
 
             <div class="form-field">
-                <label for="f-created">Created Date:</label>
+                <label for="f-created" data-i18n="label.created">Created Date:</label>
                 <input type="date" id="f-created">
             </div>
             <div class="form-field">
-                <label for="f-lastmodby">Last Modified By:</label>
-                <input type="text" id="f-lastmodby" placeholder="Username or name">
+                <label for="f-lastmodby" data-i18n="label.lastmodby">Last Modified By:</label>
+                <input type="text" id="f-lastmodby" placeholder="Username or name" data-i18n-ph="ph.lastmodby">
             </div>
 
             <!-- ── Software fingerprint ── -->
-            <div class="form-divider"><span>Software Fingerprint</span><hr></div>
+            <div class="form-divider"><span data-i18n="div.software">Software Fingerprint</span><hr></div>
 
             <div class="form-field">
-                <label for="f-producer">Producer / App:</label>
-                <input type="text" id="f-producer" placeholder="e.g. Microsoft Word, Adobe Acrobat">
+                <label for="f-producer" data-i18n="label.producer">Producer / App:</label>
+                <input type="text" id="f-producer" placeholder="e.g. Microsoft Word, Adobe Acrobat" data-i18n-ph="ph.producer">
             </div>
             <div class="form-field"><!-- spacer --></div>
 
             <!-- ── Description (full-width) ── -->
-            <div class="form-divider"><span>Description</span><hr></div>
+            <div class="form-divider"><span data-i18n="div.desc">Description</span><hr></div>
 
             <div class="form-field span-2">
-                <label for="f-description">Description / Comments:</label>
-                <textarea id="f-description" placeholder="Internal notes, summary, or comments embedded in the file"></textarea>
+                <label for="f-description" data-i18n="label.description">Description / Comments:</label>
+                <textarea id="f-description" placeholder="Internal notes, summary, or comments embedded in the file" data-i18n-ph="ph.description"></textarea>
             </div>
 
         </div>
@@ -638,30 +668,30 @@
 
     <!-- ── Action row ─────────────────────────────────────── -->
     <div class="action-row">
-        <button class="btn-clear" id="btn-clear">Clear Metadata</button>
+        <button class="btn-clear" id="btn-clear" data-i18n="act.clear">Clear Metadata</button>
 
         <div class="save-group" id="save-group">
             <button class="btn-save-main" id="btn-save">
-                Save Changes
+                <span data-i18n="act.save">Save Changes</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                      stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="9 18 15 12 9 6"/>
                 </svg>
             </button>
-            <button class="btn-save-arrow" id="btn-save-arrow" title="More options">▾</button>
+            <button class="btn-save-arrow" id="btn-save-arrow" title="More options" data-i18n-title="act.more">▾</button>
             <div class="save-dropdown" id="save-menu">
                 <button class="dropdown-item" data-action="overwrite">
                     <span class="di-icon">💾</span>
                     <div>
-                        <div class="di-title">Download Modified File</div>
-                        <div class="di-sub">Keeps original filename</div>
+                        <div class="di-title" data-i18n="act.download">Download Modified File</div>
+                        <div class="di-sub" data-i18n="act.downloadSub">Keeps original filename</div>
                     </div>
                 </button>
                 <button class="dropdown-item" data-action="export">
                     <span class="di-icon">📤</span>
                     <div>
-                        <div class="di-title">Export as New File…</div>
-                        <div class="di-sub">Choose a new filename</div>
+                        <div class="di-title" data-i18n="act.export">Export as New File…</div>
+                        <div class="di-sub" data-i18n="act.exportSub">Choose a new filename</div>
                     </div>
                 </button>
             </div>
@@ -671,10 +701,344 @@
 </div><!-- /card -->
 
 <p style="text-align:center;margin-top:1.25rem;font-size:11px;color:#9fa8da;letter-spacing:0.04em;">
-    Metadata Cleaner &amp; Editor v0_3 &nbsp;·&nbsp; MIT License &nbsp;·&nbsp; Copyright &copy; 2026 Todd Holloway
+    <span data-i18n="app.name">Metadata Cleaner &amp; Editor</span> v0_4 &nbsp;·&nbsp; MIT License &nbsp;·&nbsp; Copyright &copy; 2026 Todd Holloway
 </p>
 
 <script>
+// ── i18n ───────────────────────────────────────────────────
+// UI translations only. Category/Status option VALUES stay canonical English
+// so written metadata remains interoperable across locales; only labels vary.
+const I18N = {
+    en: {
+        'app.name': 'Metadata Cleaner & Editor',
+        'upload.drag': 'Drag & Drop your files here ',
+        'upload.or': 'or ',
+        'upload.click': 'Click to Upload',
+        'upload.formats': 'Supported Formats:',
+        'template.label': 'Apply Template',
+        'template.placeholder': '— Select a template to auto-fill fields —',
+        'template.t1': 'Template 1',
+        'template.t2': 'Template 2',
+        'template.renameTitle': 'Rename this template',
+        'template.hint': 'Overwrites matching fields',
+        'form.heading': 'Edit Document Metadata',
+        'form.sub': 'Review and update the document properties below.',
+        'label.title': 'Title:',            'ph.title': 'Document title',
+        'label.subject': 'Subject:',        'ph.subject': 'Document subject or topic',
+        'label.author': 'Author:',          'ph.author': 'Author name',
+        'label.keywords': 'Keywords:',      'ph.keywords': 'keyword1, keyword2',
+        'label.company': 'Company:',        'ph.company': 'Organization name',
+        'label.manager': 'Manager:',        'ph.manager': 'Manager name',
+        'label.category': 'Category:',
+        'label.status': 'Status:',
+        'label.copyright': 'Copyright:',    'ph.copyright': '© 2026 Company Name',
+        'label.revision': 'Revision Number:', 'ph.revision': 'e.g. 3',
+        'label.created': 'Created Date:',
+        'label.lastmodby': 'Last Modified By:', 'ph.lastmodby': 'Username or name',
+        'label.producer': 'Producer / App:',    'ph.producer': 'e.g. Microsoft Word, Adobe Acrobat',
+        'label.description': 'Description / Comments:',
+        'ph.description': 'Internal notes, summary, or comments embedded in the file',
+        'div.org': 'Organization',
+        'div.class': 'Classification',
+        'div.dates': 'Dates & Tracking',
+        'div.software': 'Software Fingerprint',
+        'div.desc': 'Description',
+        'select.placeholder': '— Select —',
+        'cat.business': 'Business', 'cat.confidential': 'Confidential', 'cat.external': 'External',
+        'cat.internal': 'Internal', 'cat.legal': 'Legal', 'cat.public': 'Public', 'cat.technical': 'Technical',
+        'status.draft': 'Draft', 'status.inreview': 'In Review', 'status.final': 'Final',
+        'status.approved': 'Approved', 'status.archived': 'Archived',
+        'act.clear': 'Clear Metadata',
+        'act.save': 'Save Changes',
+        'act.more': 'More options',
+        'act.download': 'Download Modified File', 'act.downloadSub': 'Keeps original filename',
+        'act.export': 'Export as New File…',      'act.exportSub': 'Choose a new filename',
+        'toast.unsupported': 'Unsupported format — please upload .docx, .pptx, .xlsx, or .pdf',
+        'toast.readFail': 'Could not read all metadata — fill in fields manually.',
+        'toast.loaded': '✓ Loaded {label}: {name} ({size})',
+        'toast.templateApplied': 'Template "{name}" applied',
+        'toast.renamed': 'Renamed to "{name}"',
+        'toast.cleared': 'All metadata fields cleared',
+        'toast.uploadFirst': 'Upload a file first, then save changes.',
+        'toast.noFile': 'No file loaded — please upload a file first.',
+        'toast.saved': '✓ Saved as "{name}"',
+        'toast.saveFail': 'Save failed — check the browser console for details.',
+        'prompt.rename': 'Rename template:',
+        'prompt.export': 'Export as:',
+    },
+    es: {
+        'app.name': 'Limpiador y editor de metadatos',
+        'upload.drag': 'Arrastra y suelta tus archivos aquí ',
+        'upload.or': 'o ',
+        'upload.click': 'Haz clic para subir',
+        'upload.formats': 'Formatos compatibles:',
+        'template.label': 'Aplicar plantilla',
+        'template.placeholder': '— Selecciona una plantilla para autocompletar los campos —',
+        'template.t1': 'Plantilla 1',
+        'template.t2': 'Plantilla 2',
+        'template.renameTitle': 'Cambiar el nombre de esta plantilla',
+        'template.hint': 'Sobrescribe los campos coincidentes',
+        'form.heading': 'Editar metadatos del documento',
+        'form.sub': 'Revisa y actualiza las propiedades del documento a continuación.',
+        'label.title': 'Título:',           'ph.title': 'Título del documento',
+        'label.subject': 'Asunto:',         'ph.subject': 'Asunto o tema del documento',
+        'label.author': 'Autor:',           'ph.author': 'Nombre del autor',
+        'label.keywords': 'Palabras clave:', 'ph.keywords': 'palabraclave1, palabraclave2',
+        'label.company': 'Empresa:',        'ph.company': 'Nombre de la organización',
+        'label.manager': 'Responsable:',    'ph.manager': 'Nombre del responsable',
+        'label.category': 'Categoría:',
+        'label.status': 'Estado:',
+        'label.copyright': 'Derechos de autor:', 'ph.copyright': '© 2026 Nombre de la empresa',
+        'label.revision': 'Número de revisión:', 'ph.revision': 'p. ej. 3',
+        'label.created': 'Fecha de creación:',
+        'label.lastmodby': 'Última modificación por:', 'ph.lastmodby': 'Nombre de usuario o nombre',
+        'label.producer': 'Productor / aplicación:',   'ph.producer': 'p. ej. Microsoft Word, Adobe Acrobat',
+        'label.description': 'Descripción / comentarios:',
+        'ph.description': 'Notas internas, resumen o comentarios incrustados en el archivo',
+        'div.org': 'Organización',
+        'div.class': 'Clasificación',
+        'div.dates': 'Fechas y seguimiento',
+        'div.software': 'Huella de software',
+        'div.desc': 'Descripción',
+        'select.placeholder': '— Seleccionar —',
+        'cat.business': 'Negocios', 'cat.confidential': 'Confidencial', 'cat.external': 'Externo',
+        'cat.internal': 'Interno', 'cat.legal': 'Legal', 'cat.public': 'Público', 'cat.technical': 'Técnico',
+        'status.draft': 'Borrador', 'status.inreview': 'En revisión', 'status.final': 'Final',
+        'status.approved': 'Aprobado', 'status.archived': 'Archivado',
+        'act.clear': 'Borrar metadatos',
+        'act.save': 'Guardar cambios',
+        'act.more': 'Más opciones',
+        'act.download': 'Descargar archivo modificado', 'act.downloadSub': 'Conserva el nombre original',
+        'act.export': 'Exportar como archivo nuevo…',   'act.exportSub': 'Elige un nombre nuevo',
+        'toast.unsupported': 'Formato no compatible: sube un archivo .docx, .pptx, .xlsx o .pdf',
+        'toast.readFail': 'No se pudieron leer todos los metadatos; rellena los campos manualmente.',
+        'toast.loaded': '✓ {label} cargado: {name} ({size})',
+        'toast.templateApplied': 'Plantilla «{name}» aplicada',
+        'toast.renamed': 'Nombre cambiado a «{name}»',
+        'toast.cleared': 'Todos los campos de metadatos borrados',
+        'toast.uploadFirst': 'Sube un archivo primero y luego guarda los cambios.',
+        'toast.noFile': 'No hay ningún archivo cargado; sube un archivo primero.',
+        'toast.saved': '✓ Guardado como «{name}»',
+        'toast.saveFail': 'Error al guardar: revisa la consola del navegador para más detalles.',
+        'prompt.rename': 'Cambiar nombre de la plantilla:',
+        'prompt.export': 'Exportar como:',
+    },
+    fr: {
+        'app.name': 'Nettoyeur et éditeur de métadonnées',
+        'upload.drag': 'Glissez-déposez vos fichiers ici ',
+        'upload.or': 'ou ',
+        'upload.click': 'Cliquez pour importer',
+        'upload.formats': 'Formats pris en charge :',
+        'template.label': 'Appliquer un modèle',
+        'template.placeholder': '— Sélectionnez un modèle pour préremplir les champs —',
+        'template.t1': 'Modèle 1',
+        'template.t2': 'Modèle 2',
+        'template.renameTitle': 'Renommer ce modèle',
+        'template.hint': 'Remplace les champs correspondants',
+        'form.heading': 'Modifier les métadonnées du document',
+        'form.sub': 'Vérifiez et mettez à jour les propriétés du document ci-dessous.',
+        'label.title': 'Titre :',           'ph.title': 'Titre du document',
+        'label.subject': 'Sujet :',         'ph.subject': 'Sujet ou thème du document',
+        'label.author': 'Auteur :',         'ph.author': "Nom de l'auteur",
+        'label.keywords': 'Mots-clés :',    'ph.keywords': 'motclé1, motclé2',
+        'label.company': 'Société :',       'ph.company': "Nom de l'organisation",
+        'label.manager': 'Responsable :',   'ph.manager': 'Nom du responsable',
+        'label.category': 'Catégorie :',
+        'label.status': 'Statut :',
+        'label.copyright': "Droits d'auteur :", 'ph.copyright': '© 2026 Nom de la société',
+        'label.revision': 'Numéro de révision :', 'ph.revision': 'p. ex. 3',
+        'label.created': 'Date de création :',
+        'label.lastmodby': 'Dernière modification par :', 'ph.lastmodby': "Nom d'utilisateur ou nom",
+        'label.producer': 'Producteur / application :',   'ph.producer': 'p. ex. Microsoft Word, Adobe Acrobat',
+        'label.description': 'Description / commentaires :',
+        'ph.description': 'Notes internes, résumé ou commentaires intégrés au fichier',
+        'div.org': 'Organisation',
+        'div.class': 'Classification',
+        'div.dates': 'Dates et suivi',
+        'div.software': 'Empreinte logicielle',
+        'div.desc': 'Description',
+        'select.placeholder': '— Sélectionner —',
+        'cat.business': 'Affaires', 'cat.confidential': 'Confidentiel', 'cat.external': 'Externe',
+        'cat.internal': 'Interne', 'cat.legal': 'Juridique', 'cat.public': 'Public', 'cat.technical': 'Technique',
+        'status.draft': 'Brouillon', 'status.inreview': 'En révision', 'status.final': 'Final',
+        'status.approved': 'Approuvé', 'status.archived': 'Archivé',
+        'act.clear': 'Effacer les métadonnées',
+        'act.save': 'Enregistrer les modifications',
+        'act.more': "Plus d'options",
+        'act.download': 'Télécharger le fichier modifié', 'act.downloadSub': "Conserve le nom d'origine",
+        'act.export': 'Exporter comme nouveau fichier…',  'act.exportSub': 'Choisissez un nouveau nom',
+        'toast.unsupported': 'Format non pris en charge — importez un fichier .docx, .pptx, .xlsx ou .pdf',
+        'toast.readFail': 'Impossible de lire toutes les métadonnées — remplissez les champs manuellement.',
+        'toast.loaded': '✓ {label} chargé : {name} ({size})',
+        'toast.templateApplied': 'Modèle « {name} » appliqué',
+        'toast.renamed': 'Renommé en « {name} »',
+        'toast.cleared': 'Tous les champs de métadonnées ont été effacés',
+        'toast.uploadFirst': "Importez d'abord un fichier, puis enregistrez les modifications.",
+        'toast.noFile': "Aucun fichier chargé — importez d'abord un fichier.",
+        'toast.saved': '✓ Enregistré sous « {name} »',
+        'toast.saveFail': "Échec de l'enregistrement — consultez la console du navigateur pour plus de détails.",
+        'prompt.rename': 'Renommer le modèle :',
+        'prompt.export': 'Exporter sous :',
+    },
+    de: {
+        'app.name': 'Metadaten-Bereiniger & -Editor',
+        'upload.drag': 'Dateien hierher ziehen und ablegen ',
+        'upload.or': 'oder ',
+        'upload.click': 'Zum Hochladen klicken',
+        'upload.formats': 'Unterstützte Formate:',
+        'template.label': 'Vorlage anwenden',
+        'template.placeholder': '— Vorlage auswählen, um Felder automatisch auszufüllen —',
+        'template.t1': 'Vorlage 1',
+        'template.t2': 'Vorlage 2',
+        'template.renameTitle': 'Diese Vorlage umbenennen',
+        'template.hint': 'Überschreibt übereinstimmende Felder',
+        'form.heading': 'Dokument-Metadaten bearbeiten',
+        'form.sub': 'Überprüfen und aktualisieren Sie unten die Dokumenteigenschaften.',
+        'label.title': 'Titel:',            'ph.title': 'Dokumenttitel',
+        'label.subject': 'Thema:',          'ph.subject': 'Thema des Dokuments',
+        'label.author': 'Autor:',           'ph.author': 'Name des Autors',
+        'label.keywords': 'Stichwörter:',   'ph.keywords': 'stichwort1, stichwort2',
+        'label.company': 'Firma:',          'ph.company': 'Name der Organisation',
+        'label.manager': 'Manager:',        'ph.manager': 'Name des Managers',
+        'label.category': 'Kategorie:',
+        'label.status': 'Status:',
+        'label.copyright': 'Urheberrecht:', 'ph.copyright': '© 2026 Firmenname',
+        'label.revision': 'Revisionsnummer:', 'ph.revision': 'z. B. 3',
+        'label.created': 'Erstellungsdatum:',
+        'label.lastmodby': 'Zuletzt geändert von:', 'ph.lastmodby': 'Benutzername oder Name',
+        'label.producer': 'Erzeuger / Anwendung:',  'ph.producer': 'z. B. Microsoft Word, Adobe Acrobat',
+        'label.description': 'Beschreibung / Kommentare:',
+        'ph.description': 'Interne Notizen, Zusammenfassung oder in der Datei eingebettete Kommentare',
+        'div.org': 'Organisation',
+        'div.class': 'Klassifizierung',
+        'div.dates': 'Datumsangaben & Nachverfolgung',
+        'div.software': 'Software-Fingerabdruck',
+        'div.desc': 'Beschreibung',
+        'select.placeholder': '— Auswählen —',
+        'cat.business': 'Geschäftlich', 'cat.confidential': 'Vertraulich', 'cat.external': 'Extern',
+        'cat.internal': 'Intern', 'cat.legal': 'Rechtliches', 'cat.public': 'Öffentlich', 'cat.technical': 'Technisch',
+        'status.draft': 'Entwurf', 'status.inreview': 'In Prüfung', 'status.final': 'Endgültig',
+        'status.approved': 'Genehmigt', 'status.archived': 'Archiviert',
+        'act.clear': 'Metadaten löschen',
+        'act.save': 'Änderungen speichern',
+        'act.more': 'Weitere Optionen',
+        'act.download': 'Geänderte Datei herunterladen', 'act.downloadSub': 'Behält den ursprünglichen Dateinamen',
+        'act.export': 'Als neue Datei exportieren…',     'act.exportSub': 'Neuen Dateinamen wählen',
+        'toast.unsupported': 'Nicht unterstütztes Format — bitte .docx, .pptx, .xlsx oder .pdf hochladen',
+        'toast.readFail': 'Nicht alle Metadaten konnten gelesen werden — Felder bitte manuell ausfüllen.',
+        'toast.loaded': '✓ {label} geladen: {name} ({size})',
+        'toast.templateApplied': 'Vorlage „{name}“ angewendet',
+        'toast.renamed': 'Umbenannt in „{name}“',
+        'toast.cleared': 'Alle Metadatenfelder gelöscht',
+        'toast.uploadFirst': 'Bitte zuerst eine Datei hochladen, dann speichern.',
+        'toast.noFile': 'Keine Datei geladen — bitte zuerst eine Datei hochladen.',
+        'toast.saved': '✓ Gespeichert als „{name}“',
+        'toast.saveFail': 'Speichern fehlgeschlagen — Details in der Browser-Konsole.',
+        'prompt.rename': 'Vorlage umbenennen:',
+        'prompt.export': 'Exportieren als:',
+    },
+    it: {
+        'app.name': 'Pulitore ed editor di metadati',
+        'upload.drag': 'Trascina e rilascia i tuoi file qui ',
+        'upload.or': 'oppure ',
+        'upload.click': 'Fai clic per caricare',
+        'upload.formats': 'Formati supportati:',
+        'template.label': 'Applica modello',
+        'template.placeholder': '— Seleziona un modello per compilare automaticamente i campi —',
+        'template.t1': 'Modello 1',
+        'template.t2': 'Modello 2',
+        'template.renameTitle': 'Rinomina questo modello',
+        'template.hint': 'Sovrascrive i campi corrispondenti',
+        'form.heading': 'Modifica i metadati del documento',
+        'form.sub': 'Rivedi e aggiorna le proprietà del documento qui sotto.',
+        'label.title': 'Titolo:',           'ph.title': 'Titolo del documento',
+        'label.subject': 'Oggetto:',        'ph.subject': 'Oggetto o argomento del documento',
+        'label.author': 'Autore:',          'ph.author': "Nome dell'autore",
+        'label.keywords': 'Parole chiave:', 'ph.keywords': 'parolachiave1, parolachiave2',
+        'label.company': 'Società:',        'ph.company': "Nome dell'organizzazione",
+        'label.manager': 'Responsabile:',   'ph.manager': 'Nome del responsabile',
+        'label.category': 'Categoria:',
+        'label.status': 'Stato:',
+        'label.copyright': 'Copyright:',    'ph.copyright': '© 2026 Nome della società',
+        'label.revision': 'Numero di revisione:', 'ph.revision': 'es. 3',
+        'label.created': 'Data di creazione:',
+        'label.lastmodby': 'Ultima modifica di:', 'ph.lastmodby': 'Nome utente o nome',
+        'label.producer': 'Produttore / applicazione:', 'ph.producer': 'es. Microsoft Word, Adobe Acrobat',
+        'label.description': 'Descrizione / commenti:',
+        'ph.description': 'Note interne, riepilogo o commenti incorporati nel file',
+        'div.org': 'Organizzazione',
+        'div.class': 'Classificazione',
+        'div.dates': 'Date e monitoraggio',
+        'div.software': 'Impronta software',
+        'div.desc': 'Descrizione',
+        'select.placeholder': '— Seleziona —',
+        'cat.business': 'Aziendale', 'cat.confidential': 'Riservato', 'cat.external': 'Esterno',
+        'cat.internal': 'Interno', 'cat.legal': 'Legale', 'cat.public': 'Pubblico', 'cat.technical': 'Tecnico',
+        'status.draft': 'Bozza', 'status.inreview': 'In revisione', 'status.final': 'Finale',
+        'status.approved': 'Approvato', 'status.archived': 'Archiviato',
+        'act.clear': 'Cancella metadati',
+        'act.save': 'Salva modifiche',
+        'act.more': 'Altre opzioni',
+        'act.download': 'Scarica file modificato', 'act.downloadSub': 'Mantiene il nome originale',
+        'act.export': 'Esporta come nuovo file…',  'act.exportSub': 'Scegli un nuovo nome',
+        'toast.unsupported': 'Formato non supportato — carica un file .docx, .pptx, .xlsx o .pdf',
+        'toast.readFail': 'Impossibile leggere tutti i metadati — compila i campi manualmente.',
+        'toast.loaded': '✓ {label} caricato: {name} ({size})',
+        'toast.templateApplied': 'Modello «{name}» applicato',
+        'toast.renamed': 'Rinominato in «{name}»',
+        'toast.cleared': 'Tutti i campi dei metadati sono stati cancellati',
+        'toast.uploadFirst': 'Carica prima un file, poi salva le modifiche.',
+        'toast.noFile': 'Nessun file caricato — carica prima un file.',
+        'toast.saved': '✓ Salvato come «{name}»',
+        'toast.saveFail': 'Salvataggio non riuscito — controlla la console del browser per i dettagli.',
+        'prompt.rename': 'Rinomina modello:',
+        'prompt.export': 'Esporta come:',
+    },
+};
+
+let lang = 'en';
+
+function t(key, vars) {
+    let s = (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+    if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, v);
+    return s;
+}
+
+function applyLang(code) {
+    lang = I18N[code] ? code : 'en';
+    document.documentElement.lang = lang;
+    document.title = `${t('app.name')} v0_4`;
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        // Renamed templates keep their user-chosen name across language switches.
+        if (el.dataset.renamed === '1') return;
+        el.textContent = t(el.dataset.i18n);
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        el.placeholder = t(el.dataset.i18nPh);
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        el.title = t(el.dataset.i18nTitle);
+    });
+
+    document.getElementById('lang-select').value = lang;
+    localStorage.setItem('mce-lang', lang);
+}
+
+function detectLang() {
+    const fromQuery = new URLSearchParams(location.search).get('lang');
+    const saved     = localStorage.getItem('mce-lang');
+    const nav       = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    for (const c of [fromQuery, saved, nav]) if (c && I18N[c]) return c;
+    return 'en';
+}
+
+document.getElementById('lang-select').addEventListener('change', function () {
+    applyLang(this.value);
+});
+
+applyLang(detectLang());
+
 // ── State ──────────────────────────────────────────────────
 let currentFile = null;
 let currentZip  = null;
@@ -731,7 +1095,7 @@ fileInput.addEventListener('change', (e) => {
 async function processFile(file) {
     const ext = file.name.split('.').pop().toLowerCase();
     if (!['docx', 'pptx', 'xlsx', 'pdf'].includes(ext)) {
-        showToast('Unsupported format — please upload .docx, .pptx, .xlsx, or .pdf');
+        showToast(t('toast.unsupported'));
         return;
     }
 
@@ -752,14 +1116,14 @@ async function processFile(file) {
         }
     } catch (err) {
         console.warn('Metadata extraction failed:', err);
-        showToast('Could not read all metadata — fill in fields manually.');
+        showToast(t('toast.readFail'));
     }
 
     clearForm();
     populateForm(metadata);
 
     const fm = FILE_META[ext] || FILE_META.pdf;
-    showToast(`✓ Loaded ${fm.label}: ${file.name} (${formatSize(file.size)})`);
+    showToast(t('toast.loaded', { label: fm.label, name: file.name, size: formatSize(file.size) }));
 }
 
 // ── OOXML extraction ────────────────────────────────────────
@@ -916,16 +1280,17 @@ templateSel.addEventListener('change', function () {
     if (t.status)   document.getElementById('f-status').value   = t.status;
     if (t.category) document.getElementById('f-category').value = t.category;
 
-    showToast(`Template "${this.options[this.selectedIndex].text}" applied`);
+    showToast(t('toast.templateApplied', { name: this.options[this.selectedIndex].text }));
 });
 
 btnRename.addEventListener('click', () => {
     const opt = templateSel.options[templateSel.selectedIndex];
     if (!opt || !opt.value) return;
-    const newName = prompt('Rename template:', opt.text);
+    const newName = prompt(t('prompt.rename'), opt.text);
     if (newName && newName.trim()) {
         opt.text = newName.trim();
-        showToast(`Renamed to "${newName.trim()}"`);
+        opt.dataset.renamed = '1'; // survives language switches
+        showToast(t('toast.renamed', { name: newName.trim() }));
     }
 });
 
@@ -933,7 +1298,7 @@ btnRename.addEventListener('click', () => {
 document.getElementById('btn-clear').addEventListener('click', () => {
     clearForm();
     document.getElementById('template-select').value = '';
-    showToast('All metadata fields cleared');
+    showToast(t('toast.cleared'));
 });
 
 // ── Save ─────────────────────────────────────────────────────
@@ -957,7 +1322,7 @@ document.addEventListener('click', (e) => {
 
 async function doSave(asNew) {
     if (!currentFile) {
-        showToast('Upload a file first, then save changes.');
+        showToast(t('toast.uploadFirst'));
         return;
     }
 
@@ -965,7 +1330,7 @@ async function doSave(asNew) {
     if (asNew) {
         const base    = filename.replace(/\.[^.]+$/, '');
         const ext     = filename.split('.').pop();
-        const entered = prompt('Export as:', `${base}_cleaned.${ext}`);
+        const entered = prompt(t('prompt.export'), `${base}_cleaned.${ext}`);
         if (!entered) return;
         filename = entered;
     }
@@ -979,14 +1344,14 @@ async function doSave(asNew) {
         } else if (fileType === 'pdf' && pdfBytes) {
             blob = await writePDF(pdfBytes, values);
         } else {
-            showToast('No file loaded — please upload a file first.');
+            showToast(t('toast.noFile'));
             return;
         }
         triggerDownload(blob, filename);
-        showToast(`✓ Saved as "${filename}"`);
+        showToast(t('toast.saved', { name: filename }));
     } catch (err) {
         console.error(err);
-        showToast('Save failed — check the browser console for details.');
+        showToast(t('toast.saveFail'));
     }
 }
 
