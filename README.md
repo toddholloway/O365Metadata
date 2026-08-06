@@ -166,7 +166,7 @@ Works in all modern browsers (Chrome, Firefox, Edge, Safari). Requires JavaScrip
 
 ## Sister Project: EXIF Metadata
 
-Photos leak metadata too — GPS coordinates, camera fingerprints, timestamps. [**EXIF Metadata**](exif-photo-editor/README.md) (in [`exif-photo-editor/`](exif-photo-editor/)) applies the same 100% client-side approach to JPEG, PNG, and WebP photos: view, edit, and strip EXIF data entirely in your browser.
+Photos leak metadata too — GPS coordinates, camera fingerprints, timestamps. [**EXIF Metadata**](https://github.com/toddholloway/EXIFMetadata) applies the same 100% client-side approach to JPEG, PNG, and WebP photos: view, edit, and strip EXIF data entirely in your browser.
 
 ---
 
