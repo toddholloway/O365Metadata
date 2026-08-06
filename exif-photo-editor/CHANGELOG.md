@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to EXIF Cleaner & Editor are documented here.
+All notable changes to EXIF Metadata are documented here.
 
 ---
 
@@ -8,7 +8,7 @@ All notable changes to EXIF Cleaner & Editor are documented here.
 
 ### Initial Release
 
-First public alpha of EXIF Cleaner & Editor — a 100% client-side web app for viewing, editing, and stripping the EXIF metadata embedded in photos. No installation, no build step, no backend. All processing happens in the browser; no photo or metadata is ever sent to a server. Sister project of [Metadata Cleaner & Editor](../README.md).
+First public alpha of EXIF Metadata — a 100% client-side web app for viewing, editing, and stripping the EXIF metadata embedded in photos. No installation, no build step, no backend. All processing happens in the browser; no photo or metadata is ever sent to a server. Sister project of [Metadata Cleaner & Editor](https://github.com/toddholloway/O365Metadata).
 
 ### Features
 - **Drag-and-drop upload** for `.jpg` / `.jpeg`, `.png`, and `.webp` photos, one or many at a time.

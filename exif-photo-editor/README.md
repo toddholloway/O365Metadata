@@ -1,4 +1,4 @@
-# EXIF Cleaner & Editor (v0_1)
+# EXIF Metadata (v0_1)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
@@ -7,7 +7,7 @@
 
 > A lightweight, **100% client-side** web app for viewing, editing, and stripping the EXIF metadata embedded in photos — no server, no uploads, no data leaves your machine.
 >
-> Sister project of [Metadata Cleaner & Editor](../README.md), which does the same job for Office documents and PDFs.
+> Sister project of [Metadata Cleaner & Editor](https://github.com/toddholloway/O365Metadata), which does the same job for Office documents and PDFs.
 
 ---
 
@@ -15,7 +15,7 @@
 
 Every photo from a camera or phone carries invisible EXIF metadata: the exact GPS coordinates where it was taken, the date and time, the camera and lens you own, the software you edit with, and sometimes free-text comments. This information travels with the photo when you post, send, or publish it — often long after it should.
 
-**EXIF Cleaner & Editor** lets you:
+**EXIF Metadata** lets you:
 
 - **Drag and drop** one photo or many to instantly extract their EXIF properties
 - **Review and edit** the common fields in a clean form, one photo at a time — description, artist, copyright, camera, lens, dates, GPS coordinates, and comments
@@ -48,7 +48,7 @@ Nothing is written until you save, and the original files on disk are never modi
 
 ## Screenshot
 
-![App UI](ExifCleanerandEditorUI.jpg)
+![App UI](EXIFMetadataUI.jpg)
 
 ---
 
@@ -120,14 +120,14 @@ ZIP bundling for batch saves uses [JSZip](https://stuk.github.io/jszip/).
 No installation. No build step. No dependencies to install.
 
 1. Clone or download this repo
-2. Open `exif-photo-editor/index.html` in any modern browser
+2. Open `index.html` in any modern browser
 3. Drop one or more photos onto the upload zone
 4. Edit fields, apply a template, or use **Remove GPS** / **Strip EXIF** for the whole batch
 5. Click **Save Changes** to download the cleaned photos
 
 ```bash
-git clone https://github.com/toddholloway/O365Metadata.git
-cd O365Metadata/exif-photo-editor
+git clone https://github.com/toddholloway/EXIFMetadata.git
+cd EXIFMetadata
 open index.html   # macOS
 # or just double-click index.html on Windows/Linux
 ```
